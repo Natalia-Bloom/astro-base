@@ -7,6 +7,13 @@ export default defineConfig({
 	base: '/',
 	trailingSlash: 'always',
 	security: {
-		csp: true,
+		csp: {
+			directives: [
+				'default-src \'self\'',
+				'object-src \'none\'',
+				'base-uri \'self\'',
+				'form-action \'self\'',
+			]
+		},
 	},
 });
