@@ -1,6 +1,6 @@
 {
-  "name": "Astro Base",
-  "private": "true",
+  "name": "astro-base",
+  "private": true,
   "type": "module",
   "version": "0.0.1",
   "engines": {
