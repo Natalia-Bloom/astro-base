@@ -17,15 +17,15 @@ const { title, description } = Astro.props;
 	</head>
 
 	<body>
-		<a href="#content" class="skip-link screen-reader-text">
-			Skip to content
+		<a href="#main" class="skip-link">
+			Skip to main content
 		</a><!-- /.skip-link -->
 
 		<header class="header"></header><!-- /.header -->
 
-		<main class="main" id="content" tabindex="-1">
+		<main class="main" id="main">
 			<slot />
-		</main><!-- /#content.main -->
+		</main><!-- /.main -->
 
 		<footer class="footer"></footer><!-- /.footer -->
 	</body>
