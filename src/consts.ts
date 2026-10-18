@@ -1,7 +1,7 @@
 interface SiteConfig {
-	name: string,
-	lang: string,
-	description: string,
+	name: string;
+	lang: string;
+	description: string;
 }
 
 export const SITE: SiteConfig = {
