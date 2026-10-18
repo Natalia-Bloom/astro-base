@@ -3,16 +3,16 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'http://localhost:4321',
-	base: '/',
-	trailingSlash: 'always',
+	site: "http://localhost:4321",
+	base: "/",
+	trailingSlash: "always",
 	security: {
 		csp: {
 			directives: [
-				'default-src \'self\'',
-				'object-src \'none\'',
-				'base-uri \'self\'',
-				'form-action \'self\'',
+				"default-src 'self'",
+				"object-src 'none'",
+				"base-uri 'self'",
+				"form-action 'self'",
 			]
 		},
 	},
