@@ -13,7 +13,10 @@ export default defineConfig({
 				"object-src 'none'",
 				"base-uri 'self'",
 				"form-action 'self'",
-			]
+			],
 		},
+	},
+	build: {
+		inlineStylesheets: 'never',
 	},
 });
