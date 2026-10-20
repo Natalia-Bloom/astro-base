@@ -117,5 +117,34 @@ export default {
 		// Physical units are for print only.
 		'unit-disallowed-list': ['pt', 'pc', 'cm', 'mm', 'in', 'Q'],
 	},
-	overrides: [],
+	overrides: [
+		{
+			// All styles live in src/styles/. .astro files
+			// get no <style> blocks and no style="" attributes.
+			files: ['**/*.astro'],
+			customSyntax: 'postcss-html',
+			rules: {
+				'property-disallowed-list': [
+					['/.*/'],
+					{ message: 'Styles belong in src/styles/, not in .astro files' },
+				],
+			},
+		},
+		{
+			// Physical units (pt, cm…) are correct in print.
+			files: ['src/styles/themes/_print.scss'],
+			rules: {
+				'unit-disallowed-list': null,
+				'declaration-property-value-allowed-list': {
+					'font-size': [
+						'/rem/',
+						'/pt$/',
+						'/^var\\(--bloom-/',
+						'inherit',
+						'100%',
+					],
+				},
+			},
+		},
+	],
 };
