@@ -28,6 +28,31 @@ export default {
 		'@stylistic/number-no-trailing-zeros': null,
 		'@stylistic/selector-list-comma-newline-after': null,
 		'@stylistic/string-quotes': null,
+
+		// @import is deprecated (Dart Sass 1.80) and removed in 3.0.
+		// Modules load with @use and @forward only.
+		'at-rule-disallowed-list': ['debug', 'import'],
+		'scss/at-import-partial-extension-disallowed-list': null,
+		'scss/load-partial-extension': 'never',
+
+		// No string concatenation for selectors so every class is searchable as
+		// written in the HTML, and Stylelint 17’s standard nesting can read it.
+		'scss/selector-no-union-class-name': true,
+
+		// Enforce lowercase BEM.
+		'selector-class-pattern': [
+			'^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$',
+			{ message: 'Use lowercase BEM: block__element--modifier' },
+		],
+
+		// The theme's namespace is `bloom`.
+		'scss/at-use-no-unnamespaced': true,
+
+		// All custom properties are namespaced to the theme: --bloom-*
+		'custom-property-pattern': [
+			'^bloom-',
+			{ message: 'Custom properties must start with --bloom-' },
+		],
 	},
 	overrides: [],
 };
