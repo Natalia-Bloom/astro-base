@@ -75,6 +75,45 @@ export default {
 		// Mobile-first: media queries only ever add styles upwards.
 		'media-feature-range-notation': 'prefix',
 		'media-feature-name-disallowed-list': ['max-width'],
+
+		// Unitless line-height, em for letter and
+		// word spacing so it scales with the type.
+		'declaration-property-unit-allowed-list': {
+			'line-height': [],
+			'letter-spacing': ['em'],
+			'word-spacing': ['em'],
+		},
+
+		// Font sizes are rem, or clamp() with a rem term.
+		// Never px, never bare vw/vi, never em (it compounds).
+		'declaration-property-value-allowed-list': {
+			'font-size': ['/rem/', '/^var\\(--bloom-/', 'inherit', '100%'],
+		},
+
+		// Spacing and layout widths scale with the user's font size.
+		// px stays allowed on borders, shadows, outlines and
+		// min-inline-size/min-block-size (touch targets).
+		'declaration-property-unit-disallowed-list': {
+			'/^(margin|padding|inset|scroll-margin|scroll-padding)/': ['px'],
+			'/^(gap|row-gap|column-gap)$/': ['px'],
+			'/^(max-)?inline-size$/': ['px'],
+		},
+
+		// Sass Guidelines: border: 0, not none. 100vi includes the
+		// scrollbar, 100vb is too tall on mobile (use 100% / 100svb).
+		'declaration-property-value-disallowed-list': {
+			'/^border(-(block|inline)(-(start|end))?)?$/': ['none'],
+			'/^(min-|max-)?inline-size$/': ['/100vi/'],
+			'/^(min-|max-)?block-size$/': ['/100vb/'],
+		},
+
+		// Hand-written breakpoints use em.
+		'media-feature-name-unit-allowed-list': {
+			'/width$/': ['em'],
+		},
+
+		// Physical units are for print only.
+		'unit-disallowed-list': ['pt', 'pc', 'cm', 'mm', 'in', 'Q'],
 	},
 	overrides: [],
 };
