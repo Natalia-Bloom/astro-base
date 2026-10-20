@@ -1,3 +1,15 @@
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 // Abstracts
 // ✦———————✿———————✦—✿—✦———————✿———————✦
+
+// Abstracts should be used with the `bloom` namespace.
+//
+// Example:
+//
+// @use 'abstracts' as bloom;
+//
+// .block {
+// 	padding: bloom.rem(24px);
+//
+// 	@include bloom.up(md) { … }
+// }

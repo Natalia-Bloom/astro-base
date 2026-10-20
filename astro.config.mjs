@@ -19,4 +19,13 @@ export default defineConfig({
 	build: {
 		inlineStylesheets: 'never',
 	},
+	vite: {
+		css: {
+			preprocessorOptions: {
+				scss: {
+					loadPaths: ['src/styles'],
+				},
+			},
+		},
+	},
 });
