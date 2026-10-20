@@ -2,6 +2,8 @@
 
 /** @type {import('stylelint').Config} */
 export default {
+	reportDescriptionlessDisables: true,
+	reportNeedlessDisables: true,
 	extends: [
 		'stylelint-config-sass-guidelines',
 		'stylelint-config-recess-order',
