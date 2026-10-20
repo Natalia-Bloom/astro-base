@@ -8,7 +8,7 @@
 	},
 	"scripts": {
 		"astro": "astro",
-		"build": "astro check && astro build",
+		"build": "npm run lint:css && astro check && astro build",
 		"dev": "astro dev",
 		"lint:css": "stylelint \"src/**/*.{scss,astro}\"",
 		"preview": "astro preview"
