@@ -6,7 +6,7 @@ export default {
 		'stylelint-config-sass-guidelines',
 		'stylelint-config-recess-order',
 	],
-	plugins: [],
+	plugins: ['stylelint-plugin-logical-css'],
 	rules: {
 		// Formatting is handled by Prettier (.prettierrc), so
 		// the Sass Guidelines' @stylistic rules are switched off.
@@ -53,6 +53,28 @@ export default {
 			'^bloom-',
 			{ message: 'Custom properties must start with --bloom-' },
 		],
+
+		// Logical properties, keywords and units only. No physical
+		// fallbacks (e.g. max-width before max-inline-size, vh before dvh):
+		// all have been supported in every major engine since 2022, and
+		// physical fallbacks are wrong for right-to-left text anyway.
+		'logical-css/require-logical-properties': true,
+		'logical-css/require-logical-keywords': true,
+		'logical-css/require-logical-units': true,
+
+		// Ruleset contents follow the Sass Guidelines order.
+		'order/order': [
+			'dollar-variables',
+			'custom-properties',
+			{ type: 'at-rule', name: 'include', hasBlock: false },
+			'declarations',
+			'rules',
+			{ type: 'at-rule', name: 'include', hasBlock: true },
+		],
+
+		// Mobile-first: media queries only ever add styles upwards.
+		'media-feature-range-notation': 'prefix',
+		'media-feature-name-disallowed-list': ['max-width'],
 	},
 	overrides: [],
 };
