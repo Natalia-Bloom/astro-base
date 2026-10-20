@@ -1,0 +1,26 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Functions
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'variables';
+@use 'sass:math';
+
+/// Converts a pixel value to rem.
+///
+/// The value is written without a unit (24, not 24px), so no px
+/// appears in the source, where stylelint disallows it for spacing.
+/// The result is in rem, so it still scales with the user's
+/// font-size setting.
+///
+/// @param {Number} $pixels - A unitless pixel value.
+/// @return {Number} - The value in rem.
+/// @throw If `$pixels` has a unit.
+///
+/// Example: `padding: bloom.rem(24);` outputs `padding: 1.5rem;`
+@function rem($pixels) {
+	@if not math.is-unitless($pixels) {
+		@error 'rem() takes a unitless pixel value, like rem(24). Got #{$pixels}.';
+	}
+
+	@return math.div($pixels, variables.$browser-default-font-size) * 1rem;
+}
