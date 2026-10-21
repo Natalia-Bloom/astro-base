@@ -3,3 +3,10 @@
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 
 $browser-default-font-size: 16;
+
+$breakpoints: (
+	'small': 30em,
+	'medium': 48em,
+	'large': 64em,
+	'huge': 80em,
+);

@@ -11,7 +11,8 @@
 // .block {
 // 	padding: bloom.rem(24);
 //
-// 	@include bloom.up(md) { … }
+// 	@include bloom.breakpoint-up('medium') { … }
 // }
 
 @forward 'functions';
+@forward 'mixins';

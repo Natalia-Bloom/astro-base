@@ -1,0 +1,35 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Mixins
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'variables';
+@use 'sass:map';
+@use 'sass:math';
+
+/// Applies styles from a breakpoint up (mobile-first).
+///
+/// Outputs a breakpoint in `em` so
+/// the query responds to the user's
+/// preferred browser font-size.
+///
+/// @param {String} $breakpoint-name - The breakpoint name.
+/// @content - Styles that apply from this breakpoint up.
+/// @throw - If an unknown `$breakpoints` name is typed.
+/// @throw - If the selected breakpoint has a non-`em` value.
+///
+/// Example: @include bloom.breakpoint-up('medium') { ... }
+@mixin breakpoint-up($breakpoint-name) {
+	@if not map.has-key(variables.$breakpoints, $breakpoint-name) {
+		@error 'No value found for `#{$breakpoint-name}`. Please make sure it is defined in `$breakpoints` map.';
+	}
+
+	$breakpoint: map.get(variables.$breakpoints, $breakpoint-name);
+
+	@if math.unit($breakpoint) != 'em' {
+		@error 'The #{$breakpoint-name} breakpoint must be in `em`. Got #{$breakpoint}.';
+	}
+
+	@media (min-width: $breakpoint) {
+		@content;
+	}
+}
