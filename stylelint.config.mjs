@@ -10,8 +10,10 @@ export default {
 	],
 	plugins: ['stylelint-plugin-logical-css'],
 	rules: {
-		// Formatting is handled by Prettier (.prettierrc), so
-		// the Sass Guidelines' @stylistic rules are switched off.
+		// Formatting is handled by Prettier (.prettierrc), so the
+		// Sass Guidelines' @stylistic rules are switched off, except
+		// string-quotes: Prettier leaves some Sass strings (like @error
+		// messages) unchanged, and this rule agrees with Prettier.
 		'@stylistic/block-opening-brace-space-before': null,
 		'@stylistic/color-hex-case': null,
 		'@stylistic/declaration-bang-space-after': null,
@@ -29,7 +31,7 @@ export default {
 		'@stylistic/number-leading-zero': null,
 		'@stylistic/number-no-trailing-zeros': null,
 		'@stylistic/selector-list-comma-newline-after': null,
-		'@stylistic/string-quotes': null,
+		'@stylistic/string-quotes': 'single',
 
 		// @import is deprecated (Dart Sass 1.80) and removed in 3.0.
 		// Modules load with @use and @forward only.
