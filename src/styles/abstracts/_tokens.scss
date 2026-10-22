@@ -4,6 +4,9 @@
 
 @use 'functions';
 
+$measure: 65ch;
+$shell-width: functions.rem(1440);
+
 $space: (
 	'xs': functions.rem(8),
 	'sm': functions.rem(12),
