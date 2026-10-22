@@ -1,0 +1,36 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Reset
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	// stylelint-disable-next-line property-no-vendor-prefix -- iOS Safari only supports the prefixed version
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+}
+
+img,
+picture,
+video {
+	display: block;
+	max-inline-size: 100%;
+	block-size: auto;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
