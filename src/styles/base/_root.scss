@@ -1,0 +1,10 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Root
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+:root {
+	@include bloom.map-custom-properties('space', bloom.$space);
+	@include bloom.map-custom-properties('text', bloom.$text);
+}

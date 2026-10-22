@@ -5,6 +5,7 @@
 @use 'variables';
 @use 'sass:map';
 @use 'sass:math';
+@use 'sass:meta';
 
 /// Applies styles from a breakpoint up (mobile-first).
 ///
@@ -31,5 +32,59 @@
 
 	@media (min-width: $breakpoint) {
 		@content;
+	}
+}
+
+/// Generates custom properties from a Sass map.
+///
+/// Outputs custom properties based on a given group
+/// name and a Sass map preventing typos and ensuring
+/// theme consistency.
+///
+/// @param {String} $group - The name of the custom properties group.
+/// @param {Map} $tokens - The Sass map.
+/// @throw - If an inner map is missing a `base` value.
+/// @throw - If an inner map has a key that's neither `base` nor a breakpoint.
+///
+/// Example: @include bloom.map-custom-properties('space', bloom.$space);
+@mixin map-custom-properties($group, $tokens) {
+	@each $token-name, $token-value in $tokens {
+		$value: $token-value;
+
+		@if meta.type-of($token-value) == 'map' {
+			@if not map.has-key($token-value, 'base') {
+				@error 'The #{$token-name} map is missing a `base` value.';
+			}
+
+			@each $inner-token-name in map.keys($token-value) {
+				@if not
+					map.has-key(variables.$breakpoints, $inner-token-name) and
+					$inner-token-name !=
+					'base'
+				{
+					@error '#{$inner-token-name} in #{$token-name} is not a breakpoint.';
+				}
+			}
+
+			$value: map.get($token-value, 'base');
+		}
+
+		--bloom-#{$group}-#{$token-name}: #{$value};
+	}
+
+	@each $breakpoint-name in map.keys(variables.$breakpoints) {
+		@include breakpoint-up($breakpoint-name) {
+			@each $token-name, $token-value in $tokens {
+				@if meta.type-of($token-value) ==
+					'map' and
+					map.has-key($token-value, $breakpoint-name)
+				{
+					--bloom-#{$group}-#{$token-name}: #{map.get(
+							$token-value,
+							$breakpoint-name
+						)};
+				}
+			}
+		}
 	}
 }

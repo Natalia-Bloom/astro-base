@@ -1,0 +1,34 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Tokens
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'functions';
+
+$space: (
+	'xs': functions.rem(8),
+	'sm': functions.rem(12),
+	'md': functions.rem(16),
+	'lg': functions.rem(24),
+	'xl': functions.rem(32),
+	'section': (
+		'base': functions.rem(48),
+		'medium': functions.rem(80),
+		'large': functions.rem(128),
+	),
+);
+
+$text: (
+	'sm': functions.rem(14),
+	'md': functions.rem(16),
+	'lg': functions.rem(20),
+	'xl': (
+		'base': functions.rem(24),
+		'medium': functions.rem(28),
+		'large': functions.rem(32),
+	),
+	'2xl': (
+		'base': functions.rem(32),
+		'medium': functions.rem(44),
+		'large': functions.rem(56),
+	),
+);
