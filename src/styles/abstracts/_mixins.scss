@@ -2,7 +2,9 @@
 // Mixins
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 
+@use 'tokens';
 @use 'variables';
+@use 'sass:list';
 @use 'sass:map';
 @use 'sass:math';
 @use 'sass:meta';
@@ -86,5 +88,64 @@
 				}
 			}
 		}
+	}
+}
+
+/// Adds a motion query.
+///
+/// Outputs a `prefers-reduced-motion` media query
+/// that applies styles only when the user has
+/// no preference for reduced motion.
+///
+/// @content - Styles that apply when the user has no motion preference.
+///
+/// Example: @include bloom.motion { scroll-behavior: smooth; }
+@mixin motion {
+	@media (prefers-reduced-motion: no-preference) {
+		@content;
+	}
+}
+
+/// Adds transition styles.
+///
+/// Outputs transition styles in a
+/// `prefers-reduced-motion` media query.
+///
+/// @param {Arglist} $properties - The properties to be transitioned.
+/// @throw - If no properties are passed.
+///
+/// Example: @include bloom.transition(background-color);
+@mixin transition($properties...) {
+	@if list.length($properties) == 0 {
+		@error 'At least one property must be selected to apply a transition to.';
+	}
+
+	@include motion {
+		transition-duration: tokens.$transition-duration;
+		transition-property: $properties;
+	}
+}
+
+/// Adds an animation.
+///
+/// Outputs animation styles in a
+/// `prefers-reduced-motion` media query.
+///
+/// @param {String} $name - The name of the @keyframes.
+/// @param {String} $fill-mode - The fill-mode of the animation.
+/// @throw - If an invalid fill-mode is typed.
+///
+/// Example: @include bloom.animate(fade-in);
+@mixin animate($name, $fill-mode: both) {
+	$animation-fill-modes: none, forwards, backwards, both;
+
+	@if not list.index($animation-fill-modes, $fill-mode) {
+		@error '#{$fill-mode} is not a valid animation fill mode. Expected one of #{$animation-fill-modes}.';
+	}
+
+	@include motion {
+		animation-name: $name;
+		animation-duration: tokens.$animation-duration;
+		animation-fill-mode: $fill-mode;
 	}
 }

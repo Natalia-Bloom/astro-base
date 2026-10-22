@@ -5,7 +5,11 @@
 @use 'functions';
 
 $measure: 65ch;
+
 $shell-width: functions.rem(1440);
+
+$animation-duration: 250ms;
+$transition-duration: 150ms;
 
 $space: (
 	'xs': functions.rem(8),
