@@ -39,3 +39,22 @@ $text: (
 		'large': functions.rem(56),
 	),
 );
+
+$themes: (
+	'light': (
+		'surface': hsl(340, 60%, 98%),
+		'ink': hsl(330, 35%, 16%),
+		'ink-muted': hsl(330, 15%, 38%),
+		'accent': hsl(335, 70%, 40%),
+		'border': hsl(330, 15%, 55%),
+		'focus': hsl(285, 55%, 45%),
+	),
+	'dark': (
+		'surface': hsl(330, 25%, 11%),
+		'ink': hsl(340, 45%, 93%),
+		'ink-muted': hsl(330, 18%, 73%),
+		'accent': hsl(335, 85%, 76%),
+		'border': hsl(330, 12%, 48%),
+		'focus': hsl(285, 70%, 76%),
+	),
+);

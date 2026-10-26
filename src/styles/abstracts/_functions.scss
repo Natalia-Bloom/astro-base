@@ -2,8 +2,10 @@
 // Functions
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 
-@use 'variables';
+@use 'sass:list';
+@use 'sass:map';
 @use 'sass:math';
+@use 'variables';
 
 /// Converts a pixel value to rem.
 ///
@@ -23,4 +25,35 @@
 	}
 
 	@return math.div($pixels, variables.$browser-default-font-size) * 1rem;
+}
+
+/// Checks that all themes have the same keys.
+///
+/// The first theme is the reference: every other theme
+/// must have all of its keys, and no keys it doesn't have.
+///
+/// @param {Map} $themes - A map of all themes.
+/// @return {Map} - The same map, unchanged.
+/// @throw If a secondary theme has an extra color.
+/// @throw If a color from the main theme is missing from a secondary theme.
+///
+/// Example: `$_themes: bloom.validate-themes(bloom.$themes);`
+@function validate-themes($themes) {
+	$main-theme: list.nth(map.values($themes), 1);
+
+	@each $theme-name, $theme in $themes {
+		@each $theme-color in map.keys($theme) {
+			@if not map.has-key($main-theme, $theme-color) {
+				@error '`#{$theme-color}` is an extra color in the `#{$theme-name}` theme.';
+			}
+		}
+
+		@each $main-theme-color in map.keys($main-theme) {
+			@if not map.has-key($theme, $main-theme-color) {
+				@error '`#{$main-theme-color}` is missing from the `#{$theme-name}` theme.';
+			}
+		}
+	}
+
+	@return $themes;
 }

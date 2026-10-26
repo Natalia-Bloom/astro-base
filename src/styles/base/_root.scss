@@ -2,9 +2,19 @@
 // Root
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 
+@use 'sass:map';
 @use 'abstracts' as bloom;
+
+$_themes: bloom.validate-themes(bloom.$themes);
 
 :root {
 	@include bloom.map-custom-properties('space', bloom.$space);
 	@include bloom.map-custom-properties('text', bloom.$text);
+	@include bloom.map-custom-properties('color', map.get($_themes, 'light'));
+
+	color-scheme: light dark;
+
+	@media (prefers-color-scheme: dark) {
+		@include bloom.map-custom-properties('color', map.get($_themes, 'dark'));
+	}
 }
