@@ -4,6 +4,8 @@
 
 @use 'functions';
 
+$font-stack: system-ui, sans-serif;
+
 $measure: 65ch;
 
 $shell-width: functions.rem(1440);

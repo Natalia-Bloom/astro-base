@@ -1,0 +1,24 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Base
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+:focus-visible {
+	outline: 3px solid var(--bloom-color-focus);
+	outline-offset: 2px;
+}
+
+html {
+	@include bloom.motion {
+		scroll-behavior: smooth;
+	}
+}
+
+body {
+	font-family: bloom.$font-stack;
+	font-size: var(--bloom-text-md);
+	line-height: 1.5;
+	color: var(--bloom-color-ink);
+	background-color: var(--bloom-color-surface);
+}
