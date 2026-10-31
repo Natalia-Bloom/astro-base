@@ -5,8 +5,9 @@
 @use 'functions';
 
 $font-stack: system-ui, sans-serif;
-
-$measure: 65ch;
+$font-stack-mono: ui-monospace, monospace;
+$line-height-body: 1.5; // Should be 1.5 or more. Never less.
+$measure: 65ch; // Should be adjusted so lines are no more than 80 characters long.
 
 $shell-width: functions.rem(1440);
 
@@ -29,6 +30,7 @@ $space: (
 $text: (
 	'sm': functions.rem(14),
 	'md': functions.rem(16),
+	// The body text value. Should never be below 16.
 	'lg': functions.rem(20),
 	'xl': (
 		'base': functions.rem(24),
@@ -36,12 +38,18 @@ $text: (
 		'large': functions.rem(32),
 	),
 	'2xl': (
-		'base': functions.rem(32),
+		'base': functions.rem(30),
+		'medium': functions.rem(36),
+		'large': functions.rem(44),
+	),
+	'3xl': (
+		'base': functions.rem(36),
 		'medium': functions.rem(44),
 		'large': functions.rem(56),
 	),
 );
 
+// Contrast (Minimum) (Level AA) must be followed for each theme.
 $themes: (
 	'light': (
 		'surface': hsl(340, 60%, 98%),

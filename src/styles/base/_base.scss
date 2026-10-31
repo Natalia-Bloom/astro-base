@@ -18,7 +18,7 @@ html {
 body {
 	font-family: bloom.$font-stack;
 	font-size: var(--bloom-text-md);
-	line-height: 1.5;
+	line-height: bloom.$line-height-body;
 	color: var(--bloom-color-ink);
 	background-color: var(--bloom-color-surface);
 }
