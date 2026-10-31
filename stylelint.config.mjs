@@ -103,12 +103,16 @@ export default {
 			'/^(max-)?inline-size$/': ['px'],
 		},
 
-		// Sass Guidelines: border: 0, not none. 100vi includes the
-		// scrollbar, 100vb is too tall on mobile (use 100% / 100svb).
 		'declaration-property-value-disallowed-list': {
+			// Sass Guidelines: border: 0, not none. 100vi includes the
+			// scrollbar, 100vb is too tall on mobile (use 100% / 100svb).
 			'/^border(-(block|inline)(-(start|end))?)?$/': ['none'],
 			'/^(min-|max-)?inline-size$/': ['/100vi/'],
 			'/^(min-|max-)?block-size$/': ['/100vb/'],
+
+			// Visual Presentation (Level AAA): Text is not justified
+			// (aligned to both the left and the right margins).
+			'text-align': ['justify'],
 		},
 
 		// Hand-written breakpoints use em.
