@@ -25,6 +25,11 @@ $space: (
 		'medium': functions.rem(80),
 		'large': functions.rem(128),
 	),
+	'gutter': (
+		'base': functions.rem(16),
+		'medium': functions.rem(24),
+		'large': functions.rem(32),
+	),
 );
 
 $text: (

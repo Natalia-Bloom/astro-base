@@ -25,12 +25,14 @@ const { title, description, lang = SITE.lang } = Astro.props;
 			Skip to main content
 		</a><!-- /.skip-link visually-hidden -->
 
-		<header class="header"></header><!-- /.header -->
+		<div class="wrapper">
+			<header class="header"></header><!-- /.header -->
 
-		<main class="main" id="main">
-			<slot />
-		</main><!-- /.main -->
+			<main class="main" id="main">
+				<slot />
+			</main><!-- /.main -->
 
-		<footer class="footer"></footer><!-- /.footer -->
+			<footer class="footer"></footer><!-- /.footer -->
+		</div><!-- /.wrapper -->
 	</body>
 </html>

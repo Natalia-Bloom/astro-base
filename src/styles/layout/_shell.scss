@@ -1,0 +1,12 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Shell
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+.shell {
+	inline-size: 100%;
+	max-inline-size: bloom.$shell-width;
+	padding-inline: var(--bloom-space-gutter);
+	margin-inline: auto;
+}
