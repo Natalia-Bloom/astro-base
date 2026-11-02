@@ -2,7 +2,6 @@
 // Helpers
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 
-// All declarations must have `!important` so a hidden element stays hidden no matter what.
 .visually-hidden:not(:focus):not(:active) {
 	position: absolute !important;
 	// stylelint-disable-next-line declaration-property-unit-disallowed-list -- a visually hidden class needs 1px because some screen-readers skip elements with no size.
