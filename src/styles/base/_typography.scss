@@ -62,7 +62,7 @@ a {
 	color: var(--bloom-color-accent);
 	text-underline-offset: 0.2em;
 
-	@supports (mask: url('/icons/external.svg') center / contain no-repeat) {
+	@supports (mask-image: none) {
 		&[rel~='external']::after,
 		&[target='_blank']::after {
 			display: inline-block;
