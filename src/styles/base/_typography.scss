@@ -20,6 +20,10 @@ h6,
 .h6 {
 	margin-block: var(--bloom-space-xl) var(--bloom-space-sm);
 	text-wrap: balance;
+
+	&:first-child {
+		margin-block-start: 0;
+	}
 }
 
 h1,
