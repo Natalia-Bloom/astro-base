@@ -61,6 +61,24 @@ h6,
 a {
 	color: var(--bloom-color-accent);
 	text-underline-offset: 0.2em;
+
+	@supports (mask: url('/icons/external.svg') center / contain no-repeat) {
+		&[rel~='external']::after,
+		&[target='_blank']::after {
+			display: inline-block;
+			inline-size: 1em;
+			block-size: 1em;
+			content: '';
+			background-color: currentColor;
+			mask: url('/icons/external.svg') center / contain no-repeat;
+		}
+	}
+
+	@supports (mask-image: url('/icons/new-tab.svg')) {
+		&[target='_blank']::after {
+			mask-image: url('/icons/new-tab.svg');
+		}
+	}
 }
 
 p {

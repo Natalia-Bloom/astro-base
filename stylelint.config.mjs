@@ -43,6 +43,11 @@ export default {
 		// written in the HTML, and Stylelint 17’s standard nesting can read it.
 		'scss/selector-no-union-class-name': true,
 
+		// Sass Guidelines: don't tie classes to element types (ul.nav).
+		// Attributes are allowed: many only mean something on one element
+		// (a[target], input[type='email']).
+		'selector-no-qualifying-type': [true, { ignore: ['attribute'] }],
+
 		// Enforce lowercase BEM.
 		'selector-class-pattern': [
 			'^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$',

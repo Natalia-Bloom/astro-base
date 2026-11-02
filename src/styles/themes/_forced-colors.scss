@@ -1,0 +1,16 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Forced Colors
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@media (forced-colors: active) {
+	a[rel~='external']::after,
+	a[target='_blank']::after {
+		forced-color-adjust: none;
+		background-color: LinkText;
+	}
+
+	a:visited[rel~='external']::after,
+	a:visited[target='_blank']::after {
+		background-color: VisitedText;
+	}
+}
