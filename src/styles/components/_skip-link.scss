@@ -1,0 +1,13 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Skip Link
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+.skip-link {
+	position: absolute;
+	inset-block-start: var(--bloom-space-sm);
+	inset-inline-start: var(--bloom-space-sm);
+	z-index: 100;
+	padding: 0.25em 0.5em;
+	color: var(--bloom-color-surface);
+	background-color: var(--bloom-color-ink);
+}
