@@ -72,9 +72,7 @@ a {
 			background-color: currentColor;
 			mask: url('/icons/external.svg') center / contain no-repeat;
 		}
-	}
 
-	@supports (mask-image: url('/icons/new-tab.svg')) {
 		&[target='_blank']::after {
 			mask-image: url('/icons/new-tab.svg');
 		}
