@@ -29,8 +29,8 @@ $space: (
 
 $text: (
 	'sm': functions.rem(14),
-	'md': functions.rem(16),
 	// The body text value. Should never be below 16.
+	'md': functions.rem(16),
 	'lg': functions.rem(20),
 	'xl': (
 		'base': functions.rem(24),
