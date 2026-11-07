@@ -37,3 +37,7 @@ textarea {
 [hidden]:not([hidden='until-found']) {
 	display: none !important;
 }
+
+summary {
+	cursor: default;
+}
