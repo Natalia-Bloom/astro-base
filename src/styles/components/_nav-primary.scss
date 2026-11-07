@@ -43,6 +43,6 @@
 	padding-inline: var(--bloom-space-sm);
 
 	&[aria-current='page'] {
-		text-decoration-thickness: 0.15em;
+		font-weight: 700;
 	}
 }
