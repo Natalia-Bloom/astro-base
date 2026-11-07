@@ -14,13 +14,9 @@ const isExternal =
 		url.origin !== Astro.url.origin) ||
 	rel?.split(' ').includes('external');
 
-const relValues: string[] = [];
+const relValues: string[] = rel ? rel.split(' ') : [];
 
-if (rel) {
-	relValues.push(rel);
-}
-
-if (isExternal) {
+if (isExternal && !relValues.includes('external')) {
 	relValues.push('external');
 }
 
