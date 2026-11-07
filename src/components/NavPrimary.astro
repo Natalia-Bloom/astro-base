@@ -1,0 +1,30 @@
+---
+import { NAV_PRIMARY } from '../consts';
+---
+
+<nav class="nav-primary" aria-label="Primary">
+	<details class="nav-primary__disclosure">
+		<summary class="nav-primary__toggle">Menu</summary
+		><!-- /.nav-primary__toggle -->
+
+		<ul class="nav-primary__list">
+			{
+				NAV_PRIMARY.map((item) => (
+					<li class="nav-primary__item">
+						<a
+							class="nav-primary__link"
+							href={item.href}
+							aria-current={
+								item.href === Astro.url.pathname
+									? 'page'
+									: undefined
+							}
+						>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul><!-- /.nav-primary__list -->
+	</details><!-- /.nav-primary__disclosure -->
+</nav><!-- /.nav-primary -->

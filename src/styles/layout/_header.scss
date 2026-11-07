@@ -1,0 +1,15 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Header
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+.header {
+	position: relative;
+	z-index: 10;
+}
+
+.header__inner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}

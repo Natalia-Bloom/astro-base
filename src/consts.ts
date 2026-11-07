@@ -1,3 +1,9 @@
+// ₊˚ ‿︵‿︵‿︵୨୧ · · ♡ · · ୨୧‿︵‿︵‿︵ ˚₊
+// 	Consts
+// ₊˚ ‿︵‿︵‿︵୨୧ · · ♡ · · ୨୧‿︵‿︵‿︵ ˚₊
+
+// SiteConfig
+
 interface SiteConfig {
 	name: string;
 	lang: string;
@@ -9,3 +15,25 @@ export const SITE: SiteConfig = {
 	lang: 'en',
 	description: 'A starter theme for blogs and wikis.',
 };
+
+// Navigations
+
+interface NavItem {
+	label: string;
+	href: `/${string}/`;
+}
+
+export const NAV_PRIMARY: NavItem[] = [
+	{
+		label: 'About',
+		href: '/about/',
+	},
+	{
+		label: 'Contact',
+		href: '/contact/',
+	},
+	{
+		label: 'Sample',
+		href: '/sample/',
+	},
+];

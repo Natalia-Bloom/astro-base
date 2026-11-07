@@ -1,5 +1,6 @@
 ---
 import '../styles/main.scss';
+import NavPrimary from '../components/NavPrimary.astro';
 import { SITE } from '../consts';
 
 interface Props {
@@ -26,7 +27,15 @@ const { title, description, lang = SITE.lang } = Astro.props;
 		</a><!-- /.skip-link visually-hidden -->
 
 		<div class="wrapper">
-			<header class="header"></header><!-- /.header -->
+			<header class="header">
+				<div class="shell">
+					<div class="header__inner">
+						<a href="/" class="logo">{SITE.name}</a><!-- /.logo -->
+
+						<NavPrimary />
+					</div><!-- /.header__inner -->
+				</div><!-- /.shell -->
+			</header><!-- /.header -->
 
 			<main class="main" id="main">
 				<slot />

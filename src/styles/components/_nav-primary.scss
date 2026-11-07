@@ -1,0 +1,48 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Nav Primary
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+.nav-primary__toggle {
+	min-block-size: bloom.rem(44); // WCAG 2.5.5 target size
+
+	@supports (mask-image: none) {
+		display: inline-flex;
+		gap: 0.15em;
+		align-items: center;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::before {
+			inline-size: 1.5em;
+			block-size: 1.5em;
+			content: '';
+			background-color: currentColor;
+			mask: url('/icons/menu.svg') center / contain no-repeat;
+		}
+	}
+}
+
+.nav-primary__list {
+	position: absolute;
+	inset-block-start: 100%;
+	inset-inline-end: 0;
+	padding: var(--bloom-space-xs) 0;
+	list-style-type: none;
+	background-color: var(--bloom-color-surface);
+	border: 1px solid var(--bloom-color-border);
+}
+
+.nav-primary__link {
+	display: flex;
+	align-items: center;
+	min-block-size: bloom.rem(44); // WCAG 2.5.5 target size
+	padding-inline: var(--bloom-space-sm);
+
+	&[aria-current='page'] {
+		text-decoration-thickness: 0.15em;
+	}
+}
