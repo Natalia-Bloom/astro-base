@@ -20,7 +20,7 @@ if (isExternal && !relValues.includes('external')) {
 	relValues.push('external');
 }
 
-if (newTab) {
+if (newTab && !relValues.includes('noopener')) {
 	relValues.push('noopener');
 }
 
