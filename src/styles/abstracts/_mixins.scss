@@ -149,3 +149,23 @@
 		animation-fill-mode: $fill-mode;
 	}
 }
+
+/// Applies styles on hover, keyboard focus and active states
+///
+/// Outputs a hover media query so hover styles
+/// don't apply on touchscreens and taps while
+/// applying focus and active styles regardless.
+///
+/// Example: @include bloom.on-event { opacity: 0.85; }
+@mixin on-event {
+	@media (hover: hover) {
+		&:hover {
+			@content;
+		}
+	}
+
+	&:focus-visible,
+	&:active {
+		@content;
+	}
+}
