@@ -63,8 +63,18 @@ h6,
 }
 
 a {
+	@include bloom.transition(opacity);
+
 	color: var(--bloom-color-accent);
 	text-underline-offset: 0.2em;
+
+	main :where(&:visited) {
+		color: var(--bloom-color-visited);
+	}
+
+	@include bloom.on-event {
+		opacity: 0.85;
+	}
 
 	@supports (mask-image: none) {
 		&[rel~='external']::after,

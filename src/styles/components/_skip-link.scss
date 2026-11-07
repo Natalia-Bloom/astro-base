@@ -2,6 +2,8 @@
 // Skip Link
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 
+@use 'abstracts' as bloom;
+
 .skip-link {
 	position: absolute;
 	inset-block-start: var(--bloom-space-sm);
@@ -10,4 +12,8 @@
 	padding: 0.25em 0.5em;
 	color: var(--bloom-color-surface);
 	background-color: var(--bloom-color-ink);
+
+	@include bloom.on-event {
+		opacity: 1;
+	}
 }
