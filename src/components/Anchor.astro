@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'target'> {
+	newTab?: boolean;
+}
+
+const { newTab, href, rel, ...attrs } = Astro.props;
+
+const url = href ? new URL(href, Astro.url) : undefined;
+const isExternal =
+	(url !== undefined &&
+		(url.protocol === 'http:' || url.protocol === 'https:') &&
+		url.origin !== Astro.url.origin) ||
+	rel?.split(' ').includes('external');
+
+const relValues: string[] = [];
+
+if (rel) {
+	relValues.push(rel);
+}
+
+if (isExternal) {
+	relValues.push('external');
+}
+
+if (newTab) {
+	relValues.push('noopener');
+}
+
+let note: string | undefined;
+
+if (newTab && isExternal) {
+	note = '(external, opens in a new tab)';
+} else if (newTab) {
+	note = '(opens in a new tab)';
+} else if (isExternal) {
+	note = '(external)';
+}
+---
+
+<a
+	href={href}
+	target={newTab ? '_blank' : undefined}
+	rel={relValues.length > 0 ? relValues.join(' ') : undefined}
+	{...attrs}><slot />{note && <span class="visually-hidden"> {note}</span>}</a
+>
