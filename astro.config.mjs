@@ -1,12 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
+import mdx from '@astrojs/mdx';
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'http://localhost:4321',
 	base: '/',
 	trailingSlash: 'always',
 	compressHTML: true,
+
 	security: {
 		csp: {
 			directives: [
@@ -17,9 +20,11 @@ export default defineConfig({
 			],
 		},
 	},
+
 	build: {
 		inlineStylesheets: 'never',
 	},
+
 	vite: {
 		css: {
 			preprocessorOptions: {
@@ -29,4 +34,6 @@ export default defineConfig({
 			},
 		},
 	},
+
+	integrations: [mdx()],
 });
