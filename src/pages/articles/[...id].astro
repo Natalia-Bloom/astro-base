@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Anchor from '../../components/Anchor.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -26,7 +27,7 @@ const { Content } = await render(article);
 				{article.data.title}
 			</h1><!-- /.article__title -->
 
-			<Content />
+			<Content components={{ a: Anchor, Anchor }} />
 		</div><!-- /.shell -->
 	</article><!-- /.article -->
 </BaseLayout>
