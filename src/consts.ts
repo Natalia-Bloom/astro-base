@@ -25,12 +25,8 @@ interface NavItem {
 
 export const NAV_PRIMARY: NavItem[] = [
 	{
-		label: 'About',
-		href: '/about/',
-	},
-	{
-		label: 'Contact',
-		href: '/contact/',
+		label: 'Articles',
+		href: '/articles/',
 	},
 	{
 		label: 'Sample',

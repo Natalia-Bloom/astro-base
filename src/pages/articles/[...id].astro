@@ -21,13 +21,13 @@ const { Content } = await render(article);
 ---
 
 <BaseLayout title={article.data.title} description={article.data.description}>
-	<article class="article">
+	<article class="article-single">
 		<div class="shell">
-			<h1 class="article__title">
+			<h1 class="article-single__title">
 				{article.data.title}
-			</h1><!-- /.article__title -->
+			</h1><!-- /.article-single__title -->
 
 			<Content components={{ a: Anchor, Anchor }} />
 		</div><!-- /.shell -->
-	</article><!-- /.article -->
+	</article><!-- /.article-single -->
 </BaseLayout>
