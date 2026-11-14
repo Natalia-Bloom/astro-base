@@ -14,7 +14,16 @@ const articles = defineCollection({
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		draft: z.boolean().default(false),
-		tags: z.array(z.string()).default([]),
+		tags: z
+			.array(
+				z
+					.string()
+					.regex(
+						/^[\p{Ll}\p{Nd}]+(?:-[\p{Ll}\p{Nd}]+)*$/u,
+						'Use lowercase words joined by hyphens, such as web-design.',
+					),
+			)
+			.default([]),
 	}),
 });
 
