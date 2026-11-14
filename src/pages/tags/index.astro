@@ -1,0 +1,50 @@
+---
+import { getPublishedArticles } from '../../helpers/articles';
+import { SITE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const articles = await getPublishedArticles();
+const counts = new Map<string, number>();
+
+for (const article of articles) {
+	for (const tag of article.data.tags) {
+		counts.set(tag, (counts.get(tag) ?? 0) + 1);
+	}
+}
+
+const tags = [...counts]
+	.sort(([a], [b]) => a.localeCompare(b, SITE.lang))
+	.map(([tag, count]) => ({
+		tag,
+		count: `${count} ${count === 1 ? 'article' : 'articles'}`,
+	}));
+---
+
+<BaseLayout
+	title="Tags"
+	description="All tags, with the number of articles for each."
+>
+	<div class="section-tags">
+		<div class="shell">
+			<h1 class="section-tags__heading">
+				Tags
+			</h1><!-- /.section-tags__heading -->
+
+			{
+				tags.length > 0 ? (
+					<ul class="tags">
+						{tags.map(({tag, count}) => (
+							<li class="tags__item">
+								<a href={`/tags/${tag}/`} class="tags__link">{tag}</a><!-- /.tags__link --> ({count})
+							</li><!-- /.tags__item -->
+						))}
+					</ul><!-- /.tags -->
+				) : (
+					<p class="section-tags__empty">
+						No tags were found.
+					</p><!-- /.section-tags__empty -->
+				)
+			}
+		</div><!-- /.shell -->
+	</div><!-- /.section-tags -->
+</BaseLayout>

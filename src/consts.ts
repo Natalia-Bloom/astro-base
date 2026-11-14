@@ -29,12 +29,8 @@ export const NAV_PRIMARY: NavItem[] = [
 		href: '/articles/',
 	},
 	{
-		label: 'Sample Articles',
-		href: '/tags/sample/',
-	},
-	{
-		label: 'Demo Articles',
-		href: '/tags/demo/',
+		label: 'Tags',
+		href: '/tags/',
 	},
 	{
 		label: 'Sample Page',
