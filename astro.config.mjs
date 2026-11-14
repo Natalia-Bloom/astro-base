@@ -36,4 +36,8 @@ export default defineConfig({
 	},
 
 	integrations: [mdx()],
+
+	markdown: {
+		syntaxHighlight: 'prism',
+	},
 });
