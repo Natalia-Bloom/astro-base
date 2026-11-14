@@ -1,5 +1,6 @@
 ---
 import { getPublishedArticles } from '../../helpers/articles';
+import Articles from '../../components/Articles.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const articles = await getPublishedArticles();
@@ -14,19 +15,7 @@ const articles = await getPublishedArticles();
 
 			{
 				articles.length > 0 ? (
-					<ul class="articles">
-						{articles.map((article) => (
-							<li>
-								<article class="article">
-									<h2 class="article__title">
-										<a href={`/articles/${article.id}/`} class="article__link">
-											{article.data.title}
-										</a><!-- /.article__link -->
-									</h2><!-- /.article__title -->
-								</article><!-- /.article -->
-							</li>
-						))}
-					</ul><!-- /.articles -->
+					<Articles articles={articles} />
 				) : (
 					<p class="section-articles__empty">
 						No articles were found.
