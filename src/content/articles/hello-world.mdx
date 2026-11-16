@@ -8,33 +8,27 @@ tags: [sample]
 
 A first paragraph with an [internal link](/sample/), an [external link](https://astro.build/) and an <Anchor href="https://docs.astro.build/" newTab>external link in a new tab</Anchor>.
 
-Lorem ipsum dolor sit amet, _consectetur adipisicing_ elit, **sed do eiusmod** tempor incididunt with `inline code`, <kbd>Ctrl</kbd> + <kbd>C</kbd>, <abbr title="Cascading Style Sheets">CSS</abbr>, <mark>marked text</mark>, H<sub>2</sub>O and E = mc<sup>2</sup>.
+Lorem ipsum dolor sit amet consectetur adipisicing elit. This introduction comes before the first heading, so it isn't part of any section in the table of contents.
 
-## Heading 2
+## Getting started
 
 Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium perferendis cumque perspiciatis ab inventore delectus, consequatur porro nam, pariatur deserunt illum sint eaque laudantium vero rerum soluta sunt eius ullam?
 
-### Heading 3
+### Inline text
 
-Lorem ipsum dolor sit amet <Anchor href="#" newTab>consectetur adipisicing</Anchor> elit. Tempora maxime tenetur possimus, doloremque eius eveniet corporis dicta autem animi, quisquam neque culpa laudantium in aut rerum minus.
+Lorem ipsum dolor sit amet, _consectetur adipisicing_ elit, **sed do eiusmod** tempor incididunt with `inline code`, <kbd>Ctrl</kbd> + <kbd>C</kbd>, <abbr title="Cascading Style Sheets">CSS</abbr>, <mark>marked text</mark>, H<sub>2</sub>O and E = mc<sup>2</sup>.
 
-#### Heading 4
-
-Lorem ipsum, dolor sit amet consectetur adipisicing elit. Necessitatibus molestias non dolorum quaerat obcaecati dolore error reiciendis ratione officiis, recusandae ab voluptate consequuntur vero distinctio impedit beatae totam laudantium tempore?
-
-##### Heading 5
-
-Lorem ipsum, dolor sit amet consectetur adipisicing elit. Beatae quaerat natus voluptatibus minus facere adipisci rem? Voluptatum eveniet eligendi itaque nobis alias similique officiis.
-
-###### Heading 6
-
-Lorem ipsum dolor [sit amet consectetur](#) adipisicing elit. Asperiores molestias ut libero quod provident? Magnam aperiam eius, corporis dicta ad quia deserunt et minus minima.
+### Links
 
 [Internal](/articles/), [External](https://astro.build/), <Anchor href="/tags/" newTab>New tab</Anchor>, <Anchor href="https://astro.build/" newTab>Both</Anchor>.
 
 Lorem ipsum [dolor sit amet consectetur](https://docs.astro.build/en/reference/astro-syntax/), adipisicing elit. Officiis quos, aperiam itaque consequatur quasi ut accusamus quae cumque repellat distinctio [repudiandae](#) odio enim ab necessitatibus minus labore.
 
----
+## Lists and quotes
+
+Lorem ipsum dolor sit amet <Anchor href="#" newTab>consectetur adipisicing</Anchor> elit. Tempora maxime tenetur possimus, doloremque eius eveniet corporis dicta autem animi.
+
+### Lists
 
 - Item 1
 - Item 2
@@ -48,6 +42,8 @@ Lorem ipsum [dolor sit amet consectetur](https://docs.astro.build/en/reference/a
    2. Nested item 2
 3. Item 3
 
+### Description lists
+
 <dl>
 	<dt>Term 1</dt>
 	<dd>Details 1</dd>
@@ -59,6 +55,8 @@ Lorem ipsum [dolor sit amet consectetur](https://docs.astro.build/en/reference/a
     <dd>Details 3</dd>
 
 </dl>
+
+### Quotations
 
 > Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem, molestias!
 >
@@ -73,9 +71,11 @@ Lorem ipsum [dolor sit amet consectetur](https://docs.astro.build/en/reference/a
 
 </figure>
 
-```
-Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi dolorem autem quam tempora odit vitae? This line is long on purpose, to test horizontal scrolling and keyboard access.
-```
+## Code
+
+Lorem ipsum dolor sit amet with `inline code` in a sentence. Necessitatibus molestias non dolorum quaerat obcaecati dolore error reiciendis ratione officiis.
+
+### Examples
 
 ```js
 const greeting = 'Hello';
@@ -86,6 +86,8 @@ export function greet(name: string): string {
 	return `Hello, ${name}!`;
 }
 ```
+
+### Styling with `rich-text`
 
 ```scss
 .article-single__tags {
@@ -99,6 +101,18 @@ export function greet(name: string): string {
 	Published: <time datetime="2026-11-07">November 7, 2026</time>
 </p>
 ```
+
+### Long lines
+
+```
+Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi dolorem autem quam tempora odit vitae? This line is long on purpose, to test horizontal scrolling and keyboard access.
+```
+
+## Tables
+
+Lorem ipsum, dolor sit amet consectetur adipisicing elit. Beatae quaerat natus voluptatibus minus facere adipisci rem? Voluptatum eveniet eligendi itaque nobis alias similique officiis.
+
+### Examples
 
 <table>
 	<caption>An example table.</caption>
@@ -140,3 +154,29 @@ export function greet(name: string): string {
     </tfoot>
 
 </table>
+
+## Heading levels
+
+Lorem ipsum dolor [sit amet consectetur](#) adipisicing elit. Asperiores molestias ut libero quod provident? Magnam aperiam eius, corporis dicta ad quia deserunt et minus minima.
+
+### Heading 3
+
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora maxime tenetur possimus, doloremque eius eveniet corporis dicta autem animi.
+
+#### Heading 4
+
+Lorem ipsum, dolor sit amet consectetur adipisicing elit. Necessitatibus molestias non dolorum quaerat obcaecati dolore error reiciendis ratione officiis.
+
+##### Heading 5
+
+Lorem ipsum, dolor sit amet consectetur adipisicing elit. Beatae quaerat natus voluptatibus minus facere adipisci rem?
+
+###### Heading 6
+
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores molestias ut libero quod provident? Magnam aperiam eius, corporis dicta ad quia deserunt.
+
+---
+
+## What’s next?
+
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis quos, aperiam itaque consequatur quasi ut accusamus quae cumque repellat distinctio.

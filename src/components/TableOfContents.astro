@@ -1,0 +1,61 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const filteredHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+
+interface TocHeading extends MarkdownHeading {
+	children: MarkdownHeading[];
+}
+
+const tocHeadings: TocHeading[] = [];
+let previousHeading2: TocHeading | null = null;
+
+for (const heading of filteredHeadings) {
+	if ( heading.depth === 3 && previousHeading2 !== null ) {
+		previousHeading2.children.push(heading);
+	} else if ( heading.depth === 2 ) {
+		const extendedHeading: TocHeading = { ...heading, children: [] };
+		previousHeading2 = extendedHeading;
+		tocHeadings.push(extendedHeading);
+	}
+}
+
+if ( tocHeadings.length <= 2 ) {
+	return;
+}
+---
+
+<nav class="nav-contents" aria-labelledby="nav-contents-label">
+	<h2 class="nav-contents__label" id="nav-contents-label">
+		On this page:
+	</h2><!-- /.nav-contents__label -->
+
+	<ol>
+		{
+			tocHeadings.map((heading) => (
+				<li>
+					<a href={`#${heading.slug}`}>{heading.text}</a>
+
+					{
+						heading.children.length > 0 && (
+							<ol>
+								{
+									heading.children.map((subHeading) => (
+										<li>
+											<a href={`#${subHeading.slug}`}>{subHeading.text}</a>
+										</li>
+									))
+								}
+							</ol>
+						)
+					}
+				</li>
+			))
+		}
+	</ol>
+</nav><!-- /.nav-contents -->

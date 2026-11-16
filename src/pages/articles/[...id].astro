@@ -4,6 +4,7 @@ import { getPublishedArticles } from '../../helpers/articles';
 import { convertDate } from '../../helpers/global';
 import Anchor from '../../components/Anchor.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
 
 export async function getStaticPaths() {
 	const articles = await getPublishedArticles();
@@ -19,7 +20,7 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
 
 const convertedPubDate = convertDate( article.data.pubDate );
 const convertedUpdatedDate = article.data.updatedDate ? convertDate( article.data.updatedDate ) : undefined;
@@ -65,10 +66,14 @@ const convertedUpdatedDate = article.data.updatedDate ? convertDate( article.dat
 			</div><!-- /.shell -->
 		</header><!-- /.article-single__head -->
 
-		<div class="article-single__content rich-text">
+		<div class="article-single__wrapper">
 			<div class="shell">
-				<Content components={{ a: Anchor, Anchor }} />
+				<TableOfContents headings={headings} />
+
+				<div class="article-single__content rich-text">
+					<Content components={{ a: Anchor, Anchor }} />
+				</div><!-- /.article-single__content rich-text -->
 			</div><!-- /.shell -->
-		</div><!-- /.article-single__content rich-text -->
+		</div><!-- /.article-single__wrapper -->
 	</article><!-- /.article-single -->
 </BaseLayout>
