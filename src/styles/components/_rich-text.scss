@@ -1,0 +1,11 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Rich Text
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+.rich-text {
+	a:visited {
+		color: var(--bloom-color-visited);
+	}
+}

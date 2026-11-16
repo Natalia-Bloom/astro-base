@@ -8,6 +8,135 @@ tags: [sample]
 
 A first paragraph with an [internal link](/sample/), an [external link](https://astro.build/) and an <Anchor href="https://docs.astro.build/" newTab>external link in a new tab</Anchor>.
 
+Lorem ipsum dolor sit amet, _consectetur adipisicing_ elit, **sed do eiusmod** tempor incididunt with `inline code`, <kbd>Ctrl</kbd> + <kbd>C</kbd>, <abbr title="Cascading Style Sheets">CSS</abbr>, <mark>marked text</mark>, H<sub>2</sub>O and E = mc<sup>2</sup>.
+
+## Heading 2
+
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium perferendis cumque perspiciatis ab inventore delectus, consequatur porro nam, pariatur deserunt illum sint eaque laudantium vero rerum soluta sunt eius ullam?
+
+### Heading 3
+
+Lorem ipsum dolor sit amet <Anchor href="#" newTab>consectetur adipisicing</Anchor> elit. Tempora maxime tenetur possimus, doloremque eius eveniet corporis dicta autem animi, quisquam neque culpa laudantium in aut rerum minus.
+
+#### Heading 4
+
+Lorem ipsum, dolor sit amet consectetur adipisicing elit. Necessitatibus molestias non dolorum quaerat obcaecati dolore error reiciendis ratione officiis, recusandae ab voluptate consequuntur vero distinctio impedit beatae totam laudantium tempore?
+
+##### Heading 5
+
+Lorem ipsum, dolor sit amet consectetur adipisicing elit. Beatae quaerat natus voluptatibus minus facere adipisci rem? Voluptatum eveniet eligendi itaque nobis alias similique officiis.
+
+###### Heading 6
+
+Lorem ipsum dolor [sit amet consectetur](#) adipisicing elit. Asperiores molestias ut libero quod provident? Magnam aperiam eius, corporis dicta ad quia deserunt et minus minima.
+
+[Internal](/articles/), [External](https://astro.build/), <Anchor href="/tags/" newTab>New tab</Anchor>, <Anchor href="https://astro.build/" newTab>Both</Anchor>.
+
+Lorem ipsum [dolor sit amet consectetur](https://docs.astro.build/en/reference/astro-syntax/), adipisicing elit. Officiis quos, aperiam itaque consequatur quasi ut accusamus quae cumque repellat distinctio [repudiandae](#) odio enim ab necessitatibus minus labore.
+
+---
+
+- Item 1
+- Item 2
+  - Nested item 1
+  - Nested item 2
+- Item 3
+
+1. Item 1
+2. Item 2
+   1. Nested item 1
+   2. Nested item 2
+3. Item 3
+
+<dl>
+	<dt>Term 1</dt>
+	<dd>Details 1</dd>
+
+    <dt>Term 2</dt>
+    <dd>Details 2</dd>
+
+    <dt>Term 3</dt>
+    <dd>Details 3</dd>
+
+</dl>
+
+> Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem, molestias!
+>
+> A second paragraph in the same quote.
+
+<figure>
+	<blockquote>
+		<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem, molestias!</p>
+	</blockquote>
+
+    <figcaption>Name, <cite>Title of the work</cite></figcaption>
+
+</figure>
+
+```
+Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi dolorem autem quam tempora odit vitae? This line is long on purpose, to test horizontal scrolling and keyboard access.
+```
+
 ```js
 const greeting = 'Hello';
 ```
+
+```ts
+export function greet(name: string): string {
+	return `Hello, ${name}!`;
+}
+```
+
+```scss
+.article-single__tags {
+	display: flex;
+	list-style: none;
+}
+```
+
+```html
+<p class="article-single__date">
+	Published: <time datetime="2026-11-07">November 7, 2026</time>
+</p>
+```
+
+<table>
+	<caption>An example table.</caption>
+
+    <thead>
+    	<tr>
+    		<th>Head 1</th>
+    		<th>Head 2</th>
+    		<th>Head 3</th>
+    	</tr>
+    </thead>
+
+    <tbody>
+    	<tr>
+    		<td>Row 1 Column 1</td>
+    		<td>Row 1 Column 2</td>
+    		<td>Row 1 Column 3</td>
+    	</tr>
+
+    	<tr>
+    		<td>Row 2 Column 1</td>
+    		<td>Row 2 Column 2</td>
+    		<td>Row 2 Column 3</td>
+    	</tr>
+
+    	<tr>
+    		<td>Row 3 Column 1</td>
+    		<td>Row 3 Column 2</td>
+    		<td>Row 3 Column 3</td>
+    	</tr>
+    </tbody>
+
+    <tfoot>
+    	<tr>
+    		<td>Foot 1</td>
+    		<td>Foot 2</td>
+    		<td>Foot 3</td>
+    	</tr>
+    </tfoot>
+
+</table>
