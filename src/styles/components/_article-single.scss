@@ -1,0 +1,53 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Article Single
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+.article-single__back {
+	display: inline-flex;
+	gap: 0.5em;
+	align-items: center;
+
+	@supports (mask-image: none) {
+		&::before {
+			display: inline-block;
+			inline-size: 1em;
+			block-size: 1em;
+			content: '';
+			background-color: currentColor;
+			mask: url('/icons/arrow-left.svg') center / contain no-repeat;
+		}
+	}
+}
+
+.article-single__meta {
+	display: flex;
+	flex-wrap: wrap;
+	margin-block: 0 2.25em;
+	margin-block: 0 1.5lh;
+}
+
+.article-single__meta p {
+	margin-block-end: 0;
+}
+
+.article-single__date {
+	&:not(:last-child)::after {
+		margin-inline: 0.5em;
+		content: '|' / '';
+	}
+}
+
+.article-single__list-label {
+	font-weight: 700;
+}
+
+.article-single__tags {
+	padding-inline-start: 0.5em;
+	list-style: none;
+}
+
+.article-single__tags li {
+	display: inline;
+}
