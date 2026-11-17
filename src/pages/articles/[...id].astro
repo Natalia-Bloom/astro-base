@@ -1,6 +1,6 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
-import { getPublishedArticles } from '../../helpers/articles';
+import { getPublishedArticles, validateHeadingHierarchy } from '../../helpers/articles';
 import { convertDate } from '../../helpers/global';
 import Anchor from '../../components/Anchor.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -21,6 +21,8 @@ interface Props {
 
 const { article } = Astro.props;
 const { Content, headings } = await render(article);
+
+validateHeadingHierarchy(headings, article.id);
 
 const convertedPubDate = convertDate( article.data.pubDate );
 const convertedUpdatedDate = article.data.updatedDate ? convertDate( article.data.updatedDate ) : undefined;
