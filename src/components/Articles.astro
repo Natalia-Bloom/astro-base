@@ -1,22 +1,41 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { convertDate } from '../helpers/global';
 
 interface Props {
 	articles: CollectionEntry<'articles'>[];
 }
 
 const { articles } = Astro.props;
+
+interface ArticleTeaser {
+	title: string;
+	link: string;
+	description: string;
+	date: ReturnType<typeof convertDate>;
+}
+
+const articlesArray: ArticleTeaser[] = articles.map((article) => ({
+	title: article.data.title,
+	link: `/articles/${article.id}/`,
+	description: article.data.description,
+	date: convertDate(article.data.pubDate),
+}));
 ---
 
 <ul class="articles">
-	{articles.map((article) => (
+	{articlesArray.map((article) => (
 		<li>
 			<article class="article">
 				<h2 class="article__title">
-					<a href={`/articles/${article.id}/`} class="article__link">
-						{article.data.title}
+					<a href={article.link} class="article__link">
+						{article.title}
 					</a><!-- /.article__link -->
 				</h2><!-- /.article__title -->
+
+				<p class="article__description">{article.description}</p><!-- /.article__description -->
+
+				<p class="article__date">Published: <time datetime={article.date.machineReadable}>{article.date.humanReadable}</time></p><!-- /.article__date -->
 			</article><!-- /.article -->
 		</li>
 	))}
