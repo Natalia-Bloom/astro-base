@@ -6,6 +6,7 @@ import Anchor from '../../components/Anchor.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import PreformattedText from '../../components/PreformattedText.astro';
+import Table from '../../components/Table.astro';
 
 export async function getStaticPaths() {
 	const articles = await getPublishedArticles();
@@ -74,7 +75,7 @@ const convertedUpdatedDate = article.data.updatedDate ? convertDate( article.dat
 				<TableOfContents headings={headings} />
 
 				<div class="article-single__content rich-text">
-					<Content components={{ a: Anchor, Anchor, pre: PreformattedText }} />
+					<Content components={{ a: Anchor, Anchor, pre: PreformattedText, table: Table }} />
 				</div><!-- /.article-single__content rich-text -->
 			</div><!-- /.shell -->
 		</div><!-- /.article-single__wrapper -->
