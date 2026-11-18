@@ -6,15 +6,21 @@
 @use 'abstracts' as bloom;
 
 $_themes: bloom.validate-themes(bloom.$themes);
+$_themes-code: bloom.validate-themes(bloom.$themes-code);
 
 :root {
 	@include bloom.map-custom-properties('space', bloom.$space);
 	@include bloom.map-custom-properties('text', bloom.$text);
 	@include bloom.map-custom-properties('color', map.get($_themes, 'light'));
+	@include bloom.map-custom-properties('code', map.get($_themes-code, 'light'));
 
 	color-scheme: light dark;
 
 	@media (prefers-color-scheme: dark) {
 		@include bloom.map-custom-properties('color', map.get($_themes, 'dark'));
+		@include bloom.map-custom-properties(
+			'code',
+			map.get($_themes-code, 'dark')
+		);
 	}
 }

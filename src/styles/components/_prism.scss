@@ -1,0 +1,66 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Prism
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+pre[class*='language-'] {
+	color: var(--bloom-code-foreground);
+	background-color: var(--bloom-code-background);
+}
+
+.token.keyword,
+.token.atrule,
+.token.important,
+.token.tag,
+.token.deleted {
+	color: var(--bloom-code-keyword);
+}
+
+.token.function,
+.token.inserted {
+	color: var(--bloom-code-function);
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.url,
+.token.regex {
+	color: var(--bloom-code-string);
+}
+
+.token.class-name,
+.token.builtin,
+.token.selector,
+.token.attr-name {
+	color: var(--bloom-code-type);
+}
+
+.token.number,
+.token.boolean,
+.token.constant,
+.token.symbol {
+	color: var(--bloom-code-number);
+}
+
+.token.operator,
+.token.entity {
+	color: var(--bloom-code-operator);
+}
+
+.token.property,
+.token.variable {
+	color: var(--bloom-code-property);
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: var(--bloom-code-comment);
+}
+
+.token.comment {
+	font-style: italic;
+}
