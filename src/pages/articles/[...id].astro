@@ -53,7 +53,7 @@ const convertedUpdatedDate = article.data.updatedDate ? convertDate( article.dat
 						article.data.tags.length > 0 && (
 							<p class="article-single__list-label" id="article-single-tags-label">Tags:</p><!-- /.article-single__list-label -->
 
-							<ul class="article-single__tags" aria-labelledby="article-single-tags-label">
+							<ul class="article-single__tags" role="list" aria-labelledby="article-single-tags-label">
 								{
 									article.data.tags.map((tag, index) => (
 										<li>
