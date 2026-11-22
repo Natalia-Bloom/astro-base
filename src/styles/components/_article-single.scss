@@ -4,6 +4,10 @@
 
 @use 'abstracts' as bloom;
 
+.article-single__head {
+	margin-block-end: var(--bloom-space-xl);
+}
+
 .article-single__back {
 	display: inline-flex;
 	gap: 0.5em;
