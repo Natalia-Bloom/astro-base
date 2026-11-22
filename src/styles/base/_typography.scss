@@ -170,6 +170,12 @@ samp {
 	font-family: bloom.$font-stack-mono;
 }
 
+code:not(pre code) {
+	padding: 0.1em 0.2em;
+	color: var(--bloom-code-foreground);
+	background-color: var(--bloom-code-background);
+}
+
 figure {
 	margin-inline: 0;
 }
