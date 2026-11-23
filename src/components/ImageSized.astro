@@ -1,0 +1,26 @@
+---
+/**
+ * Renders Markdown images in articles (mapped as `img` in
+ * `pages/articles/[...id].astro`) and only sets `sizes`.
+ *
+ * `auto`: lazy images (all Markdown images) let the browser measure the
+ * real width. Browsers without `auto` (Safari, November 2026) use the
+ * fallback list, which matches the `.shell` the image fills:
+ * - max width `$shell-width` 90rem (`abstracts/_tokens.scss`)
+ * - gutter on both sides: 1rem, 1.5rem from 48em, 2rem from 64em
+ *   (`$space` 'gutter', `$breakpoints` in `abstracts/`)
+ * - border-box, so image width = shell width - 2 × gutter
+ *
+ * Widest condition first; calc(), because Firefox doesn't support min()
+ * in `sizes`. Update the list if the shell width, gutters or breakpoints
+ * change.
+ */
+import { type LocalImageProps, Image } from 'astro:assets';
+
+type Props = LocalImageProps;
+---
+
+<Image
+	{...Astro.props}
+	sizes="auto, (min-width: 90em) 86rem, (min-width: 64em) calc(100vw - 4rem), (min-width: 48em) calc(100vw - 3rem), calc(100vw - 2rem)"
+/>
