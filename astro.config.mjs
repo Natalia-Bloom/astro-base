@@ -2,6 +2,8 @@
 import { defineConfig } from 'astro/config';
 
 import mdx from '@astrojs/mdx';
+import { satteri } from '@astrojs/markdown-satteri';
+import { unwrapImages } from './src/config/unwrap-images.plugin.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -39,5 +41,10 @@ export default defineConfig({
 
 	markdown: {
 		syntaxHighlight: 'prism',
+		processor: satteri({ hastPlugins: [unwrapImages] }),
+	},
+
+	image: {
+		layout: 'constrained',
 	},
 });
