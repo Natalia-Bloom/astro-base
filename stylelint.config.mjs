@@ -1,5 +1,3 @@
-// @ts-check
-
 /** @type {import('stylelint').Config} */
 export default {
 	reportDescriptionlessDisables: true,
