@@ -34,6 +34,9 @@ export default defineConfig({
 				},
 			},
 		},
+		build: {
+			assetsInlineLimit: 0,
+		},
 	},
 
 	integrations: [mdx()],
