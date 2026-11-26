@@ -2,9 +2,9 @@
 import { NAV_PRIMARY } from '../consts';
 ---
 
-<nav class="nav-primary" aria-label="Primary">
-	<details class="nav-primary__disclosure">
-		<summary class="nav-primary__toggle">Menu</summary
+<nav class="nav-primary" aria-label="Primary" data-nav-primary>
+	<details class="nav-primary__disclosure" data-nav-primary-disclosure>
+		<summary class="nav-primary__toggle" data-nav-primary-toggle>Menu</summary
 		><!-- /.nav-primary__toggle -->
 
 		<ul class="nav-primary__list">
@@ -28,3 +28,5 @@ import { NAV_PRIMARY } from '../consts';
 		</ul><!-- /.nav-primary__list -->
 	</details><!-- /.nav-primary__disclosure -->
 </nav><!-- /.nav-primary -->
+
+<script src="../scripts/nav-primary.js"></script>
