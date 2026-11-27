@@ -18,12 +18,21 @@
 
 	// Chromium styles <summary> with LinkText.
 	// This makes it consistent.
-	.nav-primary__toggle {
+	.nav-primary__toggle,
+	.theme-picker__toggle {
 		color: CanvasText;
 	}
 
-	.nav-primary__toggle::before {
+	.nav-primary__toggle::before,
+	.theme-picker__toggle::before,
+	.theme-picker__label::after {
 		forced-color-adjust: none;
 		background-color: CanvasText;
+	}
+
+	// On Firefox fieldset border gets
+	// the ThreeDFace by default
+	.theme-picker__options {
+		border-color: CanvasText;
 	}
 }

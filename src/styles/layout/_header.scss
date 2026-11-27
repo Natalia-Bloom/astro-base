@@ -2,14 +2,22 @@
 // Header
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 
+@use 'abstracts' as bloom;
+
 .header {
 	position: relative;
 	z-index: 10;
 }
 
 .header__inner {
-	position: relative;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+}
+
+.header__menus {
+	display: flex;
+	gap: var(--bloom-space-md);
+	align-items: center;
+	justify-content: flex-end;
 }

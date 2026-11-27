@@ -4,6 +4,10 @@
 
 @use 'abstracts' as bloom;
 
+.nav-primary__disclosure {
+	position: relative;
+}
+
 .nav-primary__toggle {
 	min-block-size: bloom.rem(44); // WCAG 2.5.5 target size
 
@@ -30,6 +34,7 @@
 	position: absolute;
 	inset-block-start: 100%;
 	inset-inline-end: 0;
+	min-inline-size: bloom.rem(120);
 	padding: var(--bloom-space-xs) 0;
 	list-style-type: none;
 	background-color: var(--bloom-color-surface);

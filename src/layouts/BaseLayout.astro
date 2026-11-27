@@ -1,7 +1,9 @@
 ---
 import '../styles/main.scss';
-import NavPrimary from '../components/NavPrimary.astro';
 import { SITE } from '../consts';
+import NavPrimary from '../components/NavPrimary.astro';
+import ThemePicker from '../components/ThemePicker.astro';
+import themeInit from '../scripts/theme-init.js?raw';
 
 interface Props {
 	title: string;
@@ -10,6 +12,14 @@ interface Props {
 }
 
 const { title, description, lang = SITE.lang } = Astro.props;
+
+/** Compute and set the theme script hash. */
+const themeInitBytes = new TextEncoder().encode(themeInit);
+const themeInitHash = await crypto.subtle.digest('SHA-256', themeInitBytes);
+const themeInitString = String.fromCharCode(...new Uint8Array(themeInitHash));
+const themeInitBase64 = btoa(themeInitString);
+
+Astro.csp?.insertScriptHash(`sha256-${themeInitBase64}`);
 ---
 
 <!doctype html>
@@ -19,6 +29,7 @@ const { title, description, lang = SITE.lang } = Astro.props;
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content={description} />
 		<title>{title} | {SITE.name}</title>
+		<script is:inline set:html={themeInit}></script>
 	</head>
 
 	<body>
@@ -32,7 +43,10 @@ const { title, description, lang = SITE.lang } = Astro.props;
 					<div class="header__inner">
 						<a href="/" class="logo">{SITE.name}</a><!-- /.logo -->
 
-						<NavPrimary />
+						<div class="header__menus">
+							<NavPrimary />
+							<ThemePicker />
+						</div><!-- /.header__menus -->
 					</div><!-- /.header__inner -->
 				</div><!-- /.shell -->
 			</header><!-- /.header -->
