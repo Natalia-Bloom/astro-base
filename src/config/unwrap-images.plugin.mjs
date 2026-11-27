@@ -2,7 +2,9 @@
 // 	Unwrap Images
 // ₊˚ ‿︵‿︵‿︵୨୧ · · ♡ · · ୨୧‿︵‿︵‿︵ ˚₊
 
-/** @type {import('satteri').HastPluginDefinition} */
+/**
+ * @type {import('satteri').HastPluginDefinition}
+ */
 export const unwrapImages = {
 	name: 'unwrap-images',
 	element: {
