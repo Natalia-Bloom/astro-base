@@ -1,6 +1,9 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
-import { getPublishedArticles, validateHeadingHierarchy } from '../../helpers/articles';
+import {
+	getPublishedArticles,
+	validateHeadingHierarchy,
+} from '../../helpers/articles';
 import { convertDate } from '../../helpers/global';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Anchor from '../../components/Anchor.astro';
@@ -27,58 +30,113 @@ const { Content, headings } = await render(article);
 
 validateHeadingHierarchy(headings, article.id);
 
-const convertedPubDate = convertDate( article.data.pubDate );
-const convertedUpdatedDate = article.data.updatedDate ? convertDate( article.data.updatedDate ) : undefined;
+const convertedPubDate = convertDate(article.data.pubDate);
+const convertedUpdatedDate = article.data.updatedDate
+	? convertDate(article.data.updatedDate)
+	: undefined;
 ---
 
 <BaseLayout title={article.data.title} description={article.data.description}>
 	<article class="article-single">
 		<header class="article-single__head">
 			<div class="shell">
-				<a href="/articles/" class="article-single__back">Back to Articles</a><!-- /.article-single__back -->
+				<a href="/articles/" class="article-single__back">
+					Back to Articles
+				</a>
+				<!-- /.article-single__back -->
 
-				<h1 class="article-single__title">
-					{article.data.title}
-				</h1><!-- /.article-single__title -->
+				<h1 class="article-single__title">{article.data.title}</h1>
+				<!-- /.article-single__title -->
 
 				<div class="article-single__meta">
-					<p class="article-single__date">Published: <time datetime={convertedPubDate.machineReadable}>{convertedPubDate.humanReadable}</time></p><!-- /.article-single__date -->
+					<p class="article-single__date">
+						Published:{' '}
+						<time datetime={convertedPubDate.machineReadable}>
+							{convertedPubDate.humanReadable}
+						</time>
+					</p>
+					<!-- /.article-single__date -->
 
-					{
-						convertedUpdatedDate && (
-							<p class="article-single__date">Last updated: <time datetime={convertedUpdatedDate.machineReadable}>{convertedUpdatedDate.humanReadable}</time></p><!-- /.article-single__date -->
-						)
-					}
+					{convertedUpdatedDate && (
+						<>
+							<p class="article-single__date">
+								Last updated:{' '}
+								<time
+									datetime={
+										convertedUpdatedDate.machineReadable
+									}
+								>
+									{convertedUpdatedDate.humanReadable}
+								</time>
+							</p>
+							<!-- /.article-single__date -->
+						</>
+					)}
 
-					{
-						article.data.tags.length > 0 && (
-							<p class="article-single__list-label" id="article-single-tags-label">Tags:</p><!-- /.article-single__list-label -->
+					{article.data.tags.length > 0 && (
+						<>
+							<p
+								class="article-single__list-label"
+								id="article-single-tags-label"
+							>
+								Tags:
+							</p>
+							<!-- /.article-single__list-label -->
 
-							<ul class="article-single__tags" role="list" aria-labelledby="article-single-tags-label">
-								{
-									article.data.tags.map((tag, index) => (
-										<li>
-											<a href={`/tags/${tag}/`} class="article-single__tag">{tag}</a>{index !== (article.data.tags.length - 1) && ',' }
-										</li>
-									))
-								}
-							</ul><!-- /.article-single__tags -->
-						)
-					}
-				</div><!-- /.article-single__meta -->
+							<ul
+								class="article-single__tags"
+								role="list"
+								aria-labelledby="article-single-tags-label"
+							>
+								{article.data.tags.map((tag, index) => (
+									<li>
+										<a
+											href={`/tags/${tag}/`}
+											class="article-single__tag"
+										>
+											{tag}
+										</a>
+										{index !==
+											article.data.tags.length - 1 &&
+											', '}
+									</li>
+								))}
+							</ul>
+							<!-- /.article-single__tags -->
+						</>
+					)}
+				</div>
+				<!-- /.article-single__meta -->
 
-				<p class="article-single__description">{article.data.description}</p><!-- /.article-single__description -->
-			</div><!-- /.shell -->
-		</header><!-- /.article-single__head -->
+				<p class="article-single__description">
+					{article.data.description}
+				</p>
+				<!-- /.article-single__description -->
+			</div>
+			<!-- /.shell -->
+		</header>
+		<!-- /.article-single__head -->
 
-		<div class="article-single__wrapper">
+		<div class="article-single__body">
 			<div class="shell">
 				<TableOfContents headings={headings} />
 
 				<div class="article-single__content rich-text">
-					<Content components={{ a: Anchor, Anchor, pre: PreformattedText, table: Table, img: ImageSized }} />
-				</div><!-- /.article-single__content rich-text -->
-			</div><!-- /.shell -->
-		</div><!-- /.article-single__wrapper -->
-	</article><!-- /.article-single -->
+					<Content
+						components={{
+							a: Anchor,
+							Anchor,
+							pre: PreformattedText,
+							table: Table,
+							img: ImageSized,
+						}}
+					/>
+				</div>
+				<!-- /.article-single__content rich-text -->
+			</div>
+			<!-- /.shell -->
+		</div>
+		<!-- /.article-single__body -->
+	</article>
+	<!-- /.article-single -->
 </BaseLayout>

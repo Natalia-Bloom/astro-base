@@ -9,7 +9,7 @@ export default defineConfig({
 	site: 'http://localhost:4321',
 	base: '/',
 	trailingSlash: 'always',
-	compressHTML: true,
+	compressHTML: 'jsx',
 
 	security: {
 		csp: {
