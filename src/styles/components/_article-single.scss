@@ -8,23 +8,6 @@
 	margin-block-end: var(--bloom-space-xl);
 }
 
-.article-single__back {
-	display: inline-flex;
-	gap: 0.5em;
-	align-items: center;
-
-	@supports (mask-image: none) {
-		&::before {
-			display: inline-block;
-			inline-size: 1em;
-			block-size: 1em;
-			content: '';
-			background-color: currentColor;
-			mask: url('/icons/arrow-left.svg') center / contain no-repeat;
-		}
-	}
-}
-
 .article-single__meta {
 	display: flex;
 	flex-wrap: wrap;

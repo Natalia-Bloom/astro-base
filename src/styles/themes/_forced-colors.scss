@@ -5,7 +5,7 @@
 @media (forced-colors: active) {
 	a[rel~='external']::after,
 	a[target='_blank']::after,
-	.article-single__back::before,
+	.back-link::before,
 	.nav-pagination__link::before,
 	.nav-pagination__link::after {
 		forced-color-adjust: none;
@@ -14,7 +14,7 @@
 
 	a:visited[rel~='external']::after,
 	a:visited[target='_blank']::after,
-	.article-single__back:visited::before,
+	.back-link:visited::before,
 	.nav-pagination__link:visited::before,
 	.nav-pagination__link:visited::after {
 		background-color: VisitedText;
