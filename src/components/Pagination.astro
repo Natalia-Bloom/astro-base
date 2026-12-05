@@ -1,0 +1,116 @@
+---
+import type { Page } from 'astro';
+
+interface Props {
+	page: Page;
+}
+
+const { page } = Astro.props;
+
+if (page.lastPage === 1) {
+	return;
+}
+
+const pageNumbers = Array.from(
+	{ length: page.lastPage },
+	(_, index) => index + 1,
+);
+
+const filteredPageNumbers = pageNumbers.filter(
+	(pageNumber) =>
+		pageNumber === 1 ||
+		pageNumber === page.lastPage ||
+		Math.abs(pageNumber - page.currentPage) <= 1,
+);
+
+interface PaginationPage {
+	type: 'page';
+	number: number;
+	url: string;
+	current: boolean;
+}
+
+interface PaginationEllipsis {
+	type: 'ellipsis';
+}
+
+type PaginationItem = PaginationPage | PaginationEllipsis;
+
+const baseArchiveUrl = page.url.first ?? page.url.current;
+
+function createPaginationItem(pageNumber: number): PaginationPage {
+	return {
+		type: 'page',
+		number: pageNumber,
+		url:
+			pageNumber === 1
+				? baseArchiveUrl
+				: `${baseArchiveUrl}${pageNumber}/`,
+		current: pageNumber === page.currentPage,
+	};
+}
+
+const paginationItems: PaginationItem[] = [];
+let previousPaginationPage = 0;
+
+for (const filteredPageNumber of filteredPageNumbers) {
+	const gap = filteredPageNumber - previousPaginationPage;
+
+	if (gap === 2) {
+		paginationItems.push(createPaginationItem(previousPaginationPage + 1));
+	} else if (gap > 2) {
+		paginationItems.push({ type: 'ellipsis' });
+	}
+
+	paginationItems.push(createPaginationItem(filteredPageNumber));
+	previousPaginationPage = filteredPageNumber;
+}
+---
+
+<nav class="nav-pagination" aria-label="Article pages">
+	{page.url.prev && (
+		<a
+			href={page.url.prev}
+			rel="prev"
+			class="nav-pagination__link nav-pagination__link--prev"
+		>
+			Previous<span class="visually-hidden"> page</span>
+		</a>
+	)}
+
+	<ul class="nav-pagination__list" role="list">
+		{paginationItems.map((paginationItem) => (
+			<li>
+				{paginationItem.type === 'page' ? (
+					<a
+						href={paginationItem.url}
+						aria-current={
+							paginationItem.current ? 'page' : undefined
+						}
+						class="nav-pagination__page"
+					>
+						<span class="visually-hidden">Page </span>
+						{paginationItem.number}
+					</a>
+				) : (
+					<>
+						<span aria-hidden="true">&hellip;</span>
+						<span class="visually-hidden">Skipped pages</span>
+					</>
+				)}
+			</li>
+		))}
+	</ul>
+	<!-- /.nav-pagination__list -->
+
+	{page.url.next && (
+		<a
+			href={page.url.next}
+			rel="next"
+			class="nav-pagination__link nav-pagination__link--next"
+		>
+			Next<span class="visually-hidden"> page</span>
+		</a>
+	)}
+</nav>
+<!-- /.nav-pagination -->

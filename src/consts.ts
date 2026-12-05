@@ -16,6 +16,16 @@ export const SITE: SiteConfig = {
 	description: 'A starter theme for blogs and wikis.',
 };
 
+// Archives
+
+interface ArchiveConfig {
+	perPage: number;
+}
+
+export const ARCHIVE: ArchiveConfig = {
+	perPage: 12,
+};
+
 // Navigations
 
 interface NavItem {

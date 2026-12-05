@@ -1,0 +1,54 @@
+---
+import type { GetStaticPathsOptions, Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { getPublishedArticles } from '../../../helpers/articles';
+import { ARCHIVE } from '../../../consts';
+import Articles from '../../../components/Articles.astro';
+import Pagination from '../../../components/Pagination.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+	const articles = await getPublishedArticles();
+	const tags = new Set(articles.flatMap((article) => article.data.tags));
+
+	return [...tags].flatMap((tag) => {
+		const tagArticles = articles.filter((article) =>
+			article.data.tags.includes(tag),
+		);
+		return paginate(tagArticles, {
+			params: { tag },
+			props: { tag },
+			pageSize: ARCHIVE.perPage,
+		});
+	});
+}
+
+interface Props {
+	tag: string;
+	page: Page<CollectionEntry<'articles'>>;
+}
+
+const { tag, page } = Astro.props;
+const title =
+	page.lastPage === 1
+		? `Articles tagged ${tag}`
+		: `Articles tagged ${tag} (page ${page.currentPage} of ${page.lastPage})`;
+---
+
+<BaseLayout
+	title={title}
+	description={`All articles tagged ${tag}, newest first.`}
+>
+	<div class="section-tag">
+		<div class="shell">
+			<h1 class="section-tag__heading">Articles tagged {tag}</h1>
+			<!-- /.section-tag__heading -->
+
+			<Articles articles={page.data} />
+
+			<Pagination page={page} />
+		</div>
+		<!-- /.shell -->
+	</div>
+	<!-- /.section-tag -->
+</BaseLayout>

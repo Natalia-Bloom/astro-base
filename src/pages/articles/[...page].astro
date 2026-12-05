@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { GetStaticPathsOptions, Page } from 'astro';
+import { ARCHIVE } from '../../consts';
+import { getPublishedArticles } from '../../helpers/articles';
+import Articles from '../../components/Articles.astro';
+import Pagination from '../../components/Pagination.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+	return paginate(await getPublishedArticles(), {
+		pageSize: ARCHIVE.perPage,
+	});
+}
+
+interface Props {
+	page: Page<CollectionEntry<'articles'>>;
+}
+
+const { page } = Astro.props;
+const title =
+	page.lastPage === 1
+		? 'Articles'
+		: `Articles (page ${page.currentPage} of ${page.lastPage})`;
+---
+
+<BaseLayout title={title} description="All articles, newest first.">
+	<div class="section-articles">
+		<div class="shell">
+			<h1 class="section-articles__heading">Articles</h1>
+			<!-- /.section-articles__heading -->
+
+			{page.data.length > 0 ? (
+				<>
+					<Articles articles={page.data} />
+
+					<Pagination page={page} />
+				</>
+			) : (
+				<>
+					<p class="section-articles__empty">
+						No articles were found.
+					</p>
+					<!-- /.section-articles__empty -->
+				</>
+			)}
+		</div>
+		<!-- /.shell -->
+	</div>
+	<!-- /.section-articles -->
+</BaseLayout>

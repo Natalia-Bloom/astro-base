@@ -1,0 +1,66 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Nav Pagination
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+.nav-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bloom-space-sm);
+	align-items: center;
+	justify-content: center;
+	margin-block-start: var(--bloom-space-lg);
+}
+
+.nav-pagination__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bloom-space-sm);
+	align-items: center;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.nav-pagination__link,
+.nav-pagination__page {
+	display: inline-flex;
+	gap: var(--bloom-space-sm);
+	align-items: center;
+	justify-content: center;
+	min-inline-size: bloom.rem(44); // WCAG 2.5.5 target size
+	min-block-size: bloom.rem(44); // WCAG 2.5.5 target size
+}
+
+.nav-pagination__link--prev {
+	@supports (mask-image: none) {
+		&::before {
+			display: inline-block;
+			inline-size: 1em;
+			block-size: 1em;
+			content: '';
+			background-color: currentColor;
+			mask: url('/icons/arrow-left.svg') center / contain no-repeat;
+		}
+	}
+}
+
+.nav-pagination__link--next {
+	@supports (mask-image: none) {
+		&::after {
+			display: inline-block;
+			inline-size: 1em;
+			block-size: 1em;
+			content: '';
+			background-color: currentColor;
+			mask: url('/icons/arrow-right.svg') center / contain no-repeat;
+		}
+	}
+}
+
+.nav-pagination__page {
+	&[aria-current='page'] {
+		font-weight: 700;
+	}
+}
