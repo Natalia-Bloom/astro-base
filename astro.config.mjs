@@ -10,6 +10,7 @@ export default defineConfig({
 	base: '/',
 	trailingSlash: 'always',
 	compressHTML: 'jsx',
+	prerenderConflictBehavior: 'error',
 
 	security: {
 		csp: {
