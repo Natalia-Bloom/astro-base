@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
-
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { unwrapImages } from './src/config/unwrap-images.plugin.mjs';
 
@@ -40,7 +40,7 @@ export default defineConfig({
 		},
 	},
 
-	integrations: [mdx()],
+	integrations: [mdx(), sitemap()],
 
 	markdown: {
 		syntaxHighlight: 'prism',
