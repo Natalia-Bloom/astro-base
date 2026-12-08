@@ -1,0 +1,22 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Footer
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+.footer {
+	padding-block: var(--bloom-space-md);
+}
+
+.footer__inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bloom-space-md);
+	align-items: center;
+	justify-content: space-between;
+}
+
+.footer__copyright,
+.footer__links {
+	margin: 0;
+}

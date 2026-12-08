@@ -28,6 +28,7 @@ const themeInitBase64 = btoa(themeInitString);
 Astro.csp?.insertScriptHash(`sha256-${themeInitBase64}`);
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const rssUrl = new URL('rss.xml', Astro.site);
 ---
 
 <!doctype html>
@@ -46,6 +47,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 			<link rel="canonical" href={canonicalUrl} />
 		) }
 
+		<link rel="alternate" type="application/rss+xml" title="RSS" href={rssUrl}>
 		<title>{title} | {SITE.name}</title>
 		<script is:inline set:html={themeInit}></script>
 	</head>
@@ -82,7 +84,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 			</main>
 			<!-- /.main -->
 
-			<footer class="footer"></footer>
+			<footer class="footer">
+				<div class="shell">
+					<div class="footer__inner">
+						<p class="footer__copyright">&copy; {SITE.name}</p><!-- /.footer__copyright -->
+
+						<p class="footer__links">
+							<a href="/rss.xml">RSS Feed</a>
+						</p><!-- /.footer__links -->
+					</div><!-- /.footer__inner -->
+				</div><!-- /.shell -->
+			</footer>
 			<!-- /.footer -->
 		</div>
 		<!-- /.wrapper -->
