@@ -48,6 +48,9 @@ const rssUrl = new URL('rss.xml', Astro.site);
 		) }
 
 		<link rel="alternate" type="application/rss+xml" title="RSS" href={rssUrl}>
+		<link rel="icon" href="/favicon.ico" sizes="32x32">
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 		<title>{title} | {SITE.name}</title>
 		<script is:inline set:html={themeInit}></script>
 	</head>
