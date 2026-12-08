@@ -9,9 +9,15 @@ interface Props {
 	title: string;
 	description: string;
 	lang?: string;
+	ogType?: 'website' | 'article';
 }
 
-const { title, description, lang = SITE.lang } = Astro.props;
+const {
+	title,
+	description,
+	lang = SITE.lang,
+	ogType = 'website',
+} = Astro.props;
 
 /** Compute and set the theme script hash. */
 const themeInitBytes = new TextEncoder().encode(themeInit);
@@ -20,6 +26,8 @@ const themeInitString = String.fromCharCode(...new Uint8Array(themeInitHash));
 const themeInitBase64 = btoa(themeInitString);
 
 Astro.csp?.insertScriptHash(`sha256-${themeInitBase64}`);
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -28,6 +36,16 @@ Astro.csp?.insertScriptHash(`sha256-${themeInitBase64}`);
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content={description} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:title" content={title} />
+		<meta property="og:site_name" content={SITE.name} />
+
+		{Astro.response.status !== 404 && (
+			<meta property="og:url" content={canonicalUrl} />
+			<link rel="canonical" href={canonicalUrl} />
+		) }
+
 		<title>{title} | {SITE.name}</title>
 		<script is:inline set:html={themeInit}></script>
 	</head>
@@ -35,27 +53,38 @@ Astro.csp?.insertScriptHash(`sha256-${themeInitBase64}`);
 	<body>
 		<a href="#main" class="skip-link visually-hidden">
 			Skip to main content
-		</a><!-- /.skip-link visually-hidden -->
+		</a>
+		<!-- /.skip-link visually-hidden -->
 
 		<div class="wrapper">
 			<header class="header">
 				<div class="shell">
 					<div class="header__inner">
-						<a href="/" class="logo">{SITE.name}</a><!-- /.logo -->
+						<a href="/" class="logo">
+							{SITE.name}
+						</a>
+						<!-- /.logo -->
 
 						<div class="header__menus">
 							<NavPrimary />
 							<ThemePicker />
-						</div><!-- /.header__menus -->
-					</div><!-- /.header__inner -->
-				</div><!-- /.shell -->
-			</header><!-- /.header -->
+						</div>
+						<!-- /.header__menus -->
+					</div>
+					<!-- /.header__inner -->
+				</div>
+				<!-- /.shell -->
+			</header>
+			<!-- /.header -->
 
 			<main class="main" id="main">
 				<slot />
-			</main><!-- /.main -->
+			</main>
+			<!-- /.main -->
 
-			<footer class="footer"></footer><!-- /.footer -->
-		</div><!-- /.wrapper -->
+			<footer class="footer"></footer>
+			<!-- /.footer -->
+		</div>
+		<!-- /.wrapper -->
 	</body>
 </html>

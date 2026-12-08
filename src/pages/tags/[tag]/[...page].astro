@@ -33,11 +33,15 @@ const title =
 	page.lastPage === 1
 		? `Articles tagged ${tag}`
 		: `Articles tagged ${tag} (page ${page.currentPage} of ${page.lastPage})`;
+const description =
+	page.lastPage === 1
+		? `All articles tagged ${tag}, newest first.`
+		: `All articles tagged ${tag}, newest first (page ${page.currentPage} of ${page.lastPage}).`;
 ---
 
 <BaseLayout
 	title={title}
-	description={`All articles tagged ${tag}, newest first.`}
+	description={description}
 >
 	<div class="section-tag">
 		<div class="shell">

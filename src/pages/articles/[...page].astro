@@ -22,9 +22,13 @@ const title =
 	page.lastPage === 1
 		? 'Articles'
 		: `Articles (page ${page.currentPage} of ${page.lastPage})`;
+const description =
+	page.lastPage === 1
+		? 'All articles, newest first.'
+		: `All articles, newest first (page ${page.currentPage} of ${page.lastPage}).`;
 ---
 
-<BaseLayout title={title} description="All articles, newest first.">
+<BaseLayout title={title} description={description}>
 	<div class="section-articles">
 		<div class="shell">
 			<h1 class="section-articles__heading">Articles</h1>
