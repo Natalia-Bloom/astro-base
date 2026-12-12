@@ -1,0 +1,14 @@
+# Security headers for hosts that read a _headers file (e.g. Cloudflare, Netlify).
+# Other hosts ignore this file: set the same headers in the host's settings,
+# or delete it.
+#
+# Only headers and directives that a <meta> CSP can't cover belong here.
+# object-src, base-uri and form-action repeat astro.config.mjs, so they also
+# protect the part of <head> before Astro's <meta>: change both together.
+#
+# Never add script-src, style-src or default-src here. Browsers enforce this
+# header and Astro's <meta> policy together, and only the <meta> has the hashes
+# for the inline scripts and styles, so they would be blocked.
+/*
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self';
+  X-Content-Type-Options: nosniff
