@@ -1,3 +1,98 @@
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 // Print
 // ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'sass:map';
+@use 'abstracts' as bloom;
+
+@media print {
+	:root:not([data-theme='light']) {
+		@include bloom.map-custom-properties(
+			'color',
+			map.get(bloom.$themes, 'light')
+		);
+		@include bloom.map-custom-properties(
+			'code',
+			map.get(bloom.$themes-code, 'light')
+		);
+		color-scheme: light;
+		widows: 2;
+		orphans: 2;
+	}
+
+	@page {
+		margin: 1cm;
+	}
+
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		break-after: avoid;
+		break-inside: avoid;
+
+		&::after {
+			display: block;
+			block-size: 5em;
+			margin-block-end: -5em;
+			content: '';
+		}
+	}
+
+	pre {
+		overflow: visible;
+		white-space: pre-wrap;
+	}
+
+	pre,
+	th,
+	td {
+		overflow-wrap: anywhere;
+	}
+
+	th,
+	td {
+		border-width: 1pt;
+	}
+
+	figure,
+	pre,
+	.table {
+		break-inside: avoid;
+	}
+
+	.rich-text a[target='_blank']::after {
+		display: none;
+	}
+
+	.rich-text a[rel~='external']::after {
+		display: inline;
+		inline-size: initial;
+		block-size: initial;
+		overflow-wrap: anywhere;
+		content: ' (' attr(href) ')';
+		background-color: initial;
+		mask: initial;
+	}
+
+	.rich-text a:visited {
+		color: var(--bloom-color-accent);
+	}
+
+	.back-link,
+	.footer,
+	.header,
+	.nav-contents,
+	.nav-pagination {
+		display: none;
+	}
+
+	.table {
+		overflow: visible;
+	}
+
+	.shell {
+		padding-inline: 0;
+	}
+}
