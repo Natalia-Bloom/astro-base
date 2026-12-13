@@ -5,6 +5,10 @@
 @use 'abstracts' as bloom;
 
 @media (forced-colors: active) {
+	:focus-visible {
+		outline-color: ButtonText;
+	}
+
 	a[rel~='external']::after,
 	a[target='_blank']::after,
 	.back-link::before,
@@ -24,7 +28,6 @@
 
 	.button {
 		color: ButtonText;
-		outline-color: ButtonText;
 		forced-color-adjust: none;
 		background-color: ButtonFace;
 		border-color: ButtonBorder;
