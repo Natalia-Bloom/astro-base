@@ -4,7 +4,7 @@
 
 @use 'abstracts' as bloom;
 
-.nav-primary__disclosure {
+.nav-primary {
 	position: relative;
 }
 
@@ -16,10 +16,6 @@
 		gap: 0.15em;
 		align-items: center;
 
-		&::-webkit-details-marker {
-			display: none;
-		}
-
 		&::before {
 			inline-size: 1.5em;
 			block-size: 1.5em;
@@ -28,26 +24,67 @@
 			mask: url('/icons/menu.svg') center / contain no-repeat;
 		}
 	}
+
+	@include bloom.breakpoint-up('medium') {
+		display: none;
+	}
 }
 
 .nav-primary__list {
-	position: absolute;
-	inset-block-start: 100%;
-	inset-inline-end: 0;
-	min-inline-size: bloom.rem(120);
-	padding: var(--bloom-space-xs) 0;
+	display: flex;
+	flex-wrap: wrap;
+	padding-inline-start: 0;
+	margin: 0;
 	list-style-type: none;
-	background-color: var(--bloom-color-surface);
-	border: 1px solid var(--bloom-color-border);
+
+	.nav-primary__toggle[aria-expanded='false'] + & {
+		display: none;
+
+		@include bloom.breakpoint-up('medium') {
+			display: flex;
+		}
+	}
+
+	.nav-primary__toggle[aria-expanded='true'] + & {
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline-end: 0;
+		flex-direction: column;
+		min-inline-size: bloom.rem(120);
+		padding: var(--bloom-space-xs) 0;
+		background-color: var(--bloom-color-surface);
+		border: 1px solid var(--bloom-color-border);
+
+		@include bloom.breakpoint-up('medium') {
+			position: static;
+			flex-direction: row;
+			min-inline-size: initial;
+			padding: 0;
+			background-color: initial;
+			border: 0;
+		}
+	}
 }
 
 .nav-primary__link {
 	display: flex;
 	align-items: center;
+	justify-content: center;
+	min-inline-size: bloom.rem(44);
 	min-block-size: bloom.rem(44); // WCAG 2.5.5 target size
-	padding-inline: var(--bloom-space-sm);
+	padding-inline: var(--bloom-space-xs);
 
 	&[aria-current='page'] {
 		font-weight: 700;
+	}
+
+	.nav-primary__toggle[aria-expanded='true'] + .nav-primary__list & {
+		justify-content: flex-start;
+		padding-inline: var(--bloom-space-sm);
+
+		@include bloom.breakpoint-up('medium') {
+			justify-content: center;
+			padding-inline: var(--bloom-space-xs);
+		}
 	}
 }

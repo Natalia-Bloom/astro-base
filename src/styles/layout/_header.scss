@@ -11,13 +11,15 @@
 
 .header__inner {
 	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bloom-space-md);
 	align-items: center;
 	justify-content: space-between;
 }
 
 .header__menus {
 	display: flex;
+	flex-wrap: wrap;
 	gap: var(--bloom-space-md);
 	align-items: center;
-	justify-content: flex-end;
 }

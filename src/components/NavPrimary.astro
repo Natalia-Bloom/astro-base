@@ -2,31 +2,34 @@
 import { NAV_PRIMARY } from '../consts';
 ---
 
-<nav class="nav-primary" aria-label="Primary">
-	<details class="nav-primary__disclosure" name="header-menu" data-js-nav-primary-disclosure>
-		<summary class="nav-primary__toggle">Menu</summary
-		><!-- /.nav-primary__toggle -->
+<nav class="nav-primary" aria-label="Primary" data-js-nav-primary>
+	<button
+		type="button"
+		class="nav-primary__toggle button"
+		data-js-nav-primary-toggle
+		hidden
+	>
+		Menu
+	</button>
+	<!-- /.nav-primary__toggle button -->
 
-		<ul class="nav-primary__list">
-			{
-				NAV_PRIMARY.map((item) => (
-					<li class="nav-primary__item">
-						<a
-							class="nav-primary__link"
-							href={item.href}
-							aria-current={
-								item.href === Astro.url.pathname
-									? 'page'
-									: undefined
-							}
-						>
-							{item.label}
-						</a>
-					</li>
-				))
-			}
-		</ul><!-- /.nav-primary__list -->
-	</details><!-- /.nav-primary__disclosure -->
-</nav><!-- /.nav-primary -->
+	<ul class="nav-primary__list" data-js-nav-primary-list>
+		{NAV_PRIMARY.map((item) => (
+			<li class="nav-primary__item">
+				<a
+					class="nav-primary__link"
+					href={item.href}
+					aria-current={
+						item.href === Astro.url.pathname ? 'page' : undefined
+					}
+				>
+					{item.label}
+				</a>
+			</li>
+		))}
+	</ul>
+	<!-- /.nav-primary__list -->
+</nav>
+<!-- /.nav-primary -->
 
 <script src="../scripts/nav-primary.js"></script>

@@ -1,0 +1,18 @@
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+// Button
+// ✦———————✿———————✦—✿—✦———————✿———————✦
+
+@use 'abstracts' as bloom;
+
+.button {
+	@include bloom.transition(background-color);
+
+	padding: 0 var(--bloom-space-xs);
+	color: var(--bloom-color-ink);
+	background-color: var(--bloom-color-button);
+	border: 1px solid var(--bloom-color-border);
+
+	@include bloom.on-event {
+		background-color: var(--bloom-color-button-hover);
+	}
+}

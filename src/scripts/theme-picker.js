@@ -5,11 +5,21 @@
 import { initDisclosure } from './utilities/disclosure';
 
 document.querySelectorAll('[data-js-theme-picker]').forEach((details) => {
-	if (!(details instanceof HTMLDetailsElement)) {
+	const summary = details.querySelector(':scope > summary');
+
+	if (
+		!(details instanceof HTMLDetailsElement) ||
+		!(summary instanceof HTMLElement)
+	) {
 		return;
 	}
 
-	initDisclosure(details);
+	initDisclosure({
+		container: details,
+		toggle: summary,
+		isOpen: () => details.hasAttribute('open'),
+		close: () => details.removeAttribute('open'),
+	});
 
 	let storedTheme = null;
 	let checkedTheme = 'system';

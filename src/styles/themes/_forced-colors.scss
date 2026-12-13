@@ -2,6 +2,8 @@
 // Forced Colors
 // ✦———————✿———————✦—✿—✦———————✿———————✦
 
+@use 'abstracts' as bloom;
+
 @media (forced-colors: active) {
 	a[rel~='external']::after,
 	a[target='_blank']::after,
@@ -20,15 +22,24 @@
 		background-color: VisitedText;
 	}
 
-	// Chromium styles <summary> with LinkText.
-	// This makes it consistent.
-	.nav-primary__toggle,
-	.theme-picker__toggle {
-		color: CanvasText;
+	.button {
+		color: ButtonText;
+		outline-color: ButtonText;
+		forced-color-adjust: none;
+		background-color: ButtonFace;
+		border-color: ButtonBorder;
+
+		@include bloom.on-event {
+			color: ButtonFace;
+			background-color: ButtonText;
+		}
 	}
 
 	.nav-primary__toggle::before,
-	.theme-picker__toggle::before,
+	.theme-picker__toggle::before {
+		background-color: currentColor;
+	}
+
 	.theme-picker__label::after {
 		forced-color-adjust: none;
 		background-color: CanvasText;

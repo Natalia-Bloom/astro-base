@@ -3,31 +3,29 @@
 // ₊˚ ‿︵‿︵‿︵୨୧ · · ♡ · · ୨୧‿︵‿︵‿︵ ˚₊
 
 /**
- * @param {HTMLDetailsElement} details
+ * @param {object} options
+ * @param {HTMLElement} options.container
+ * @param {HTMLElement} options.toggle
+ * @param {() => boolean} options.isOpen
+ * @param {() => void} options.close
  */
-export function initDisclosure(details) {
-	const summary = details.querySelector(':scope > summary');
-
-	if (!(summary instanceof HTMLElement)) {
-		return;
-	}
-
-	details.addEventListener('focusout', (e) => {
+export function initDisclosure({ container, toggle, isOpen, close }) {
+	container.addEventListener('focusout', (e) => {
 		const target = e.relatedTarget;
 
 		if (!(target instanceof Node)) {
 			return;
 		}
 
-		if (!details.contains(target)) {
-			details.removeAttribute('open');
+		if (!container.contains(target)) {
+			close();
 		}
 	});
 
-	details.addEventListener('keydown', (e) => {
-		if (details.hasAttribute('open') && e.key === 'Escape') {
-			details.removeAttribute('open');
-			summary.focus();
+	container.addEventListener('keydown', (e) => {
+		if (isOpen() && e.key === 'Escape') {
+			close();
+			toggle.focus();
 		}
 	});
 
@@ -38,8 +36,8 @@ export function initDisclosure(details) {
 			return;
 		}
 
-		if (details.hasAttribute('open') && !details.contains(target)) {
-			details.removeAttribute('open');
+		if (isOpen() && !container.contains(target)) {
+			close();
 		}
 	});
 }
