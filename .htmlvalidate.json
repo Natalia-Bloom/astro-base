@@ -1,0 +1,18 @@
+{
+	"extends": ["html-validate:recommended", "html-validate:document"],
+	"rules": {
+		"require-sri": [
+			"error",
+			{
+				"target": "crossorigin"
+			}
+		],
+		"no-redundant-role": [
+			"error",
+			{
+				"exclude": ["list"]
+			}
+		],
+		"void-style": ["off"]
+	}
+}

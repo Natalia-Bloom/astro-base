@@ -8,10 +8,11 @@
 	},
 	"scripts": {
 		"astro": "astro",
-		"build": "npm run lint:css && astro check && astro build",
+		"build": "npm run lint:css && astro check && astro build && npm run validate:html",
 		"dev": "astro dev",
 		"lint:css": "stylelint \"src/**/*.{scss,astro}\"",
-		"preview": "astro preview"
+		"validate:html": "html-validate dist",
+		"preview": "astro build && astro preview"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.10",
@@ -24,6 +25,7 @@
 		"typescript": "^6.0.3"
 	},
 	"devDependencies": {
+		"html-validate": "^11.29.0",
 		"postcss-html": "^2.0.0",
 		"stylelint": "^17.16.0",
 		"stylelint-config-recess-order": "^7.8.0",
