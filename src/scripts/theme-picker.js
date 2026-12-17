@@ -39,11 +39,7 @@ document.querySelectorAll('[data-js-theme-picker]').forEach((details) => {
 				return;
 			}
 
-			if (option.value === checkedTheme) {
-				option.setAttribute('checked', '');
-			} else if (option.hasAttribute('checked')) {
-				option.removeAttribute('checked');
-			}
+			option.checked = option.value === checkedTheme;
 
 			option.addEventListener('change', () => {
 				const theme = option.value;
