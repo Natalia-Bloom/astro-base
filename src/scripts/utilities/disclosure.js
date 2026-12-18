@@ -24,8 +24,8 @@ export function initDisclosure({ container, toggle, isOpen, close }) {
 
 	container.addEventListener('keydown', (e) => {
 		if (isOpen() && e.key === 'Escape') {
-			close();
 			toggle.focus();
+			close();
 		}
 	});
 
