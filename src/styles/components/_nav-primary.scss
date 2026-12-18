@@ -48,7 +48,7 @@
 	.nav-primary__toggle[aria-expanded='true'] + & {
 		position: absolute;
 		inset-block-start: 100%;
-		inset-inline-end: 0;
+		inset-inline-start: 0;
 		flex-direction: column;
 		min-inline-size: bloom.rem(120);
 		padding: var(--bloom-space-xs) 0;
