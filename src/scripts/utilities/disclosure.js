@@ -22,9 +22,14 @@ export function initDisclosure({ container, toggle, isOpen, close }) {
 		}
 	});
 
-	container.addEventListener('keydown', (e) => {
+	document.addEventListener('keydown', (e) => {
 		if (isOpen() && e.key === 'Escape') {
-			toggle.focus();
+			// Safari doesn't focus buttons on click, so only move focus
+			// back when it was inside the disclosure.
+			if (container.contains(document.activeElement)) {
+				toggle.focus();
+			}
+
 			close();
 		}
 	});
