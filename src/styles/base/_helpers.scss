@@ -8,6 +8,7 @@
 	inline-size: 1px !important;
 	block-size: 1px !important;
 	overflow: hidden !important;
-	white-space: nowrap !important;
+	// pre, not nowrap: keeps the spaces at the start and end of the hidden text, which Chromium otherwise drops, so words run together for screen readers.
+	white-space: pre !important;
 	clip-path: inset(50%) !important;
 }
