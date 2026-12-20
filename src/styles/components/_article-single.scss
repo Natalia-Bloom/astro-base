@@ -9,13 +9,12 @@
 }
 
 .article-single__meta {
-	display: flex;
-	flex-wrap: wrap;
 	margin-block: 0 2.25em;
 	margin-block: 0 1.5lh;
 }
 
 .article-single__meta p {
+	display: inline;
 	margin-block-end: 0;
 }
 
@@ -27,11 +26,13 @@
 }
 
 .article-single__list-label {
+	padding-inline-end: 0.5em;
 	font-weight: 700;
 }
 
 .article-single__tags {
-	padding-inline-start: 0.5em;
+	display: inline;
+	padding: 0;
 	list-style: none;
 }
 
