@@ -17,6 +17,7 @@ export async function GET(context: APIContext): Promise<Response> {
 	}
 
 	const articles = await getPublishedArticles();
+	const rssUrl = new URL('rss.xml', context.site);
 
 	return rss({
 		title: SITE.name,
@@ -28,6 +29,9 @@ export async function GET(context: APIContext): Promise<Response> {
 			pubDate: article.data.pubDate,
 			link: `/articles/${article.id}/`,
 		})),
-		customData: `<language>${SITE.lang}</language>`,
+		xmlns: {
+			atom: 'http://www.w3.org/2005/Atom',
+		},
+		customData: `<language>${SITE.lang}</language><atom:link href="${rssUrl}" rel="self" type="application/rss+xml" />`,
 	});
 }
