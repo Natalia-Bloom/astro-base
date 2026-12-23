@@ -10,6 +10,7 @@
 }
 
 .header__inner {
+	position: relative;
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--bloom-space-md);

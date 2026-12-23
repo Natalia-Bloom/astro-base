@@ -4,10 +4,6 @@
 
 @use 'abstracts' as bloom;
 
-.theme-picker {
-	position: relative;
-}
-
 .theme-picker__toggle {
 	min-block-size: bloom.rem(44); // WCAG 2.5.5 target size
 
@@ -34,7 +30,7 @@
 	position: absolute;
 	inset-block-start: 100%;
 	inset-inline-end: 0;
-	min-inline-size: bloom.rem(150);
+	z-index: 5;
 	padding: var(--bloom-space-xs) 0;
 	margin: 0;
 	background-color: var(--bloom-color-surface);
@@ -63,6 +59,7 @@
 
 .theme-picker__label {
 	display: flex;
+	flex-wrap: wrap;
 	gap: var(--bloom-space-xs);
 	align-items: center;
 	min-block-size: bloom.rem(44); // WCAG 2.5.5 target size
