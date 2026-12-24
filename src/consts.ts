@@ -13,7 +13,8 @@ interface SiteConfig {
 export const SITE: SiteConfig = {
 	name: 'Astro Base',
 	lang: 'en',
-	description: 'A starter theme for blogs and wikis.',
+	description:
+		'A starter theme for building accessible, fast, and secure websites with Astro.',
 };
 
 // Archives

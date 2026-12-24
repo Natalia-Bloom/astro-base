@@ -1,10 +1,11 @@
 ---
+import { SITE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
 	title="Home"
-	description="A starter theme for building accessible, fast, and secure websites with Astro."
+	description={SITE.description}
 >
 	<div class="section-default">
 		<div class="shell">
