@@ -1,10 +1,7 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
-import {
-	getPublishedArticles,
-	validateHeadingHierarchy,
-} from '../../helpers/articles';
-import { convertDate } from '../../helpers/global';
+import { getPublishedArticles } from '../../helpers/articles';
+import { convertDate, validateHeadingHierarchy } from '../../helpers/global';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Anchor from '../../components/Anchor.astro';
 import ImageSized from '../../components/ImageSized.astro';
