@@ -47,7 +47,7 @@ If you're working on a project built from this theme, that project's own instruc
 
 ## Security
 
-- Never loosen the CSP in `astro.config.mjs`, for example with `'unsafe-inline'`. Inline event handlers such as `onclick` are blocked.
+- Keep the CSP in `astro.config.mjs` strict. If the task needs something from another site, such as analytics or an embed, allow only that site. Never add `'unsafe-inline'` or `'unsafe-eval'`. Inline event handlers such as `onclick` are blocked.
 - Use processed scripts, which Astro turns into files. `is:inline` scripts are blocked unless their hash is added, as `src/layouts/BaseLayout.astro` does for `theme-init.js`.
 - `object-src`, `base-uri`, and `form-action` are set in both `astro.config.mjs` and `public/_headers`. Change them together.
 - Host images and fonts in the project, not on other servers.
@@ -56,7 +56,7 @@ If you're working on a project built from this theme, that project's own instruc
 
 - Internal links end with a slash (`/articles/`).
 - Whitespace that contains a line break is removed, so write `{' '}` where a space next to an element has to stay.
-- Import components without braces, and `z` from `astro/zod`.
+- Import the theme's own components without braces. Astro's `Image` and `Font` need braces and come from `astro:assets`. Import `z` from `astro/zod`.
 - In articles, write links in Markdown or with `<Anchor>`, never as `<a>`. Headings start at `##`.
 - Content images go in `src/assets/images/`, with alt text that describes them, or an empty `alt` if they're decorative.
 - Use `getPublishedArticles()` instead of `getCollection('articles')`, so drafts stay hidden.
