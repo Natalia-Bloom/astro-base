@@ -31,7 +31,7 @@ export const ARCHIVE: ArchiveConfig = {
 
 interface NavItem {
 	label: string;
-	href: `/${string}/`;
+	href: `/${string}/` | '/';
 }
 
 export const NAV_PRIMARY: NavItem[] = [
